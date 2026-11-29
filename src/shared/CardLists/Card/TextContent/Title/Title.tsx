@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import styles from "./Title.css";
-import { Post, PostContentNotHttp, PostthisContentHttp } from "../Post";
-import { IPostContextData } from "../../../../../context/postContext";
+import { PostContentNotHttp } from "../Post";
 import { ITextContentProps } from "../TextContent";
 
 export function Title(textContentData: ITextContentProps) {
@@ -9,15 +8,7 @@ export function Title(textContentData: ITextContentProps) {
   return (
     <>
       {textContentData.modal ? (
-        <h2
-          className={styles.title}
-          // onClick={(e) => {
-          //   e.preventDefault();
-          //   e.stopPropagation();
-          //   console.log("Title clik");
-          //   setIsModalOpened(false);
-          // }}
-        >
+        <h2 className={styles.title}>
           <a
             href="#posr-url"
             className={styles.postLink}
@@ -31,11 +22,6 @@ export function Title(textContentData: ITextContentProps) {
             {textContentData.title}
           </a>
           {isModalOpened && (
-            // <Post url={url} onClose={() => setIsModalOpened(false)} />
-            // <PostthisContentHttp
-            //   {...textContentData}
-            //   onClose={() => setIsModalOpened(false)}
-            // />
             <PostContentNotHttp
               {...textContentData}
               onClose={() => setIsModalOpened(false)}
