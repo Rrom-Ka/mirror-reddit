@@ -1,0 +1,87 @@
+/* Фильтр */
+
+.commentFiltr {
+  display: flex;
+  flex-direction: row;
+  gap: 3px;
+  padding-bottom: 20px;
+  border-bottom: solid 1px var(--grayD9);
+}
+
+.sortLabel {
+  color: var(--gray99);
+}
+
+.wrapList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.buttonList {
+  border: none;
+  margin: 0;
+  padding: 0;
+  color: var(--orange);
+}
+
+.buttonLabel {
+  padding-right: 3px;
+  padding-bottom: 3px;
+  font-size: 14px;
+  color: var(--orange);
+}
+
+.filtrItem {
+  cursor: pointer;
+}
+
+.buttonArrow {
+  width: 13px;
+  height: 7px;
+}
+
+.buttonArrowOpen svg {
+  transform: rotate(180deg);
+}
+
+/* .filtrList {
+  display: none;
+}
+.filtrListOpen {
+  display: block;
+} */
+
+.filtrList {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 100;
+
+  /* Скрытое состояние (остаётся в DOM, модалка не закрывается!) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px); /* Лёгкий сдвиг вверх для плавного выезда */
+  pointer-events: none; /* Чтобы по скрытому списку нельзя было кликнуть */
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.filtrListOpen {
+  /* Открытое состояние */
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.filtrItem {
+  padding-bottom: 3px;
+}
+
+.filtrItem:last-child {
+  padding: 0;
+}

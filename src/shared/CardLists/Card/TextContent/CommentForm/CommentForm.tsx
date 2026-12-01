@@ -3,13 +3,16 @@ import styles from "./CommentForm.css";
 import { commentConext } from "../../../../../context/commentContext";
 import { userContext } from "../../../../../context/userContext";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
+import { CommentList, CommentListProps } from "../CommentList";
+import { CommentFiltr } from "../CommentFiltr";
 
 export function CommentForm() {
   const userData = useContext(userContext);
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea из контекста
   const { value, onChange } = useContext(commentConext);
-
+  let comentList: string = "123";
+  console.log(comentList);
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onChange(event.target.value);
   }
@@ -17,24 +20,32 @@ export function CommentForm() {
     console.log(value, "123");
   }
   return (
-    <form className={styles.form} onSubmit={preventAll(handleSubmit)}>
-      <textarea
-        className={styles.input}
-        value={value}
-        onChange={handleChange}
-      />
-      {/* //placeholder */}
-      {!value && (
-        <div className={styles.wrapPlacholder}>
-          <span className={styles.placeholderName}>{nameUser}</span>
-          <span className={styles.placeholderDescr}>
-            , оставьте ваш комментарий
-          </span>
-        </div>
+    <>
+      <form className={styles.form} onSubmit={preventAll(handleSubmit)}>
+        <textarea
+          className={styles.input}
+          value={value}
+          onChange={handleChange}
+        />
+        {/* //placeholder */}
+        {!value && (
+          <div className={styles.wrapPlacholder}>
+            <span className={styles.placeholderName}>{nameUser}</span>
+            <span className={styles.placeholderDescr}>
+              , оставьте ваш комментарий
+            </span>
+          </div>
+        )}
+        <button type="submit" className={styles.button}>
+          Комментировать
+        </button>
+      </form>
+      {comentList !== undefined && (
+        <>
+          <CommentFiltr />
+          <CommentList comentList={comentList} />
+        </>
       )}
-      <button type="submit" className={styles.button}>
-        Комментировать
-      </button>
-    </form>
+    </>
   );
 }
