@@ -22,8 +22,6 @@ export function PostthisContentHttp(postData: IPostProps) {
   const [article, setArticle] = useState<IArticleData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  console.log("postData--PostthisContentHttp :", postData);
-
   // Закрытие при клике вне модалки
   useEffect(() => {
     function handleClick(event: MouseEvent) {
@@ -52,7 +50,6 @@ export function PostthisContentHttp(postData: IPostProps) {
       axios
         .get(`https://dev.to/api/articles${pathname}`)
         .then((res) => {
-          // console.log("axios-объект", res);
           setArticle({
             title: res.data.title,
             body_html: res.data.body_html,

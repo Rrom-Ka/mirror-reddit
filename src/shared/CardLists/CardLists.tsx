@@ -5,7 +5,6 @@ import { IPostContextData, postContext } from "../../context/postContext";
 
 export function CardLists() {
   const postData = useContext(postContext).data;
-  console.log("CardList postData :", postData);
   return (
     <ul className={styles.cardLists}>
       {postData &&

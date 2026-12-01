@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import styles from "./Title.css";
 import { PostContentNotHttp } from "../Post";
 import { ITextContentProps } from "../TextContent";
+import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 
 export function Title(textContentData: ITextContentProps) {
   const [isModalOpened, setIsModalOpened] = useState(false);
+  function handleModalControl() {
+    setIsModalOpened(true);
+  }
   return (
     <>
       {textContentData.modal ? (
@@ -12,12 +16,7 @@ export function Title(textContentData: ITextContentProps) {
           <a
             href="#posr-url"
             className={styles.postLink}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              console.log("Title clik");
-              setIsModalOpened(true);
-            }}
+            onClick={preventAll(handleModalControl)}
           >
             {textContentData.title}
           </a>

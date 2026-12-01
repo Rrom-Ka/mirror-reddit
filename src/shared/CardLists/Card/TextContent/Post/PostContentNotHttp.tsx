@@ -17,7 +17,7 @@ export function PostContentNotHttp(postData: IPostProps) {
   //запрос контента статьи и состояния его зугрузки
   const { article, isLoading } = useContentPostModal(postData.id);
 
-  console.log("postData--PostthisContentHttp :", postData);
+  // console.log("postData--PostthisContentHttp :", postData);
 
   // Закрытие при клике вне модалки
   const ref = useRef<HTMLDivElement>(null);

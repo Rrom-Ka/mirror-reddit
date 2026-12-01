@@ -1,8 +1,12 @@
 import React, { ChangeEvent, FormEvent, useContext, useState } from "react";
 import styles from "./CommentForm.css";
 import { commentConext } from "../../../../../context/commentContext";
+import { userContext } from "../../../../../context/userContext";
+import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 
 export function CommentForm() {
+  const userData = useContext(userContext);
+  const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea из контекста
   const { value, onChange } = useContext(commentConext);
 
@@ -10,17 +14,24 @@ export function CommentForm() {
     onChange(event.target.value);
   }
   function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    event.stopPropagation();
-    console.log(value);
+    console.log(value, "123");
   }
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={preventAll(handleSubmit)}>
       <textarea
         className={styles.input}
         value={value}
         onChange={handleChange}
       />
+      {/* //placeholder */}
+      {!value && (
+        <div className={styles.wrapPlacholder}>
+          <span className={styles.placeholderName}>{nameUser}</span>
+          <span className={styles.placeholderDescr}>
+            , оставьте ваш комментарий
+          </span>
+        </div>
+      )}
       <button type="submit" className={styles.button}>
         Комментировать
       </button>
