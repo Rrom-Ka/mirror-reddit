@@ -1,3 +1,35 @@
 .commentlist {
+  display: flex;
+  flex-direction: column;
   padding-top: 53px;
+}
+
+.headerComment {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.menuItemsList {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+}
+
+.liga {
+  display: flex;
+  padding: 4px 7px;
+  background-color: var(--grayD9);
+}
+
+.descrComment {
+  color: var(--black);
+  margin-bottom: 10px;
 }

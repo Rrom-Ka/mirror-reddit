@@ -11,7 +11,8 @@ export function CommentForm() {
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea из контекста
   const { value, onChange } = useContext(commentConext);
-  let comentList: string = "123";
+  let comentList: string =
+    "Сторонники тоталитаризма в науке будут объективно рассмотрены соответствующими инстанциями. Лишь реплицированные с зарубежных источников, современные исследования будут описаны максимально подробно. ";
   console.log(comentList);
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onChange(event.target.value);
