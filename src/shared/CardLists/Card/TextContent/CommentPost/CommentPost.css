@@ -1,4 +1,4 @@
-.form {
+/* .form {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -6,7 +6,6 @@
   margin-bottom: 35px;
   border: 1px solid var(--grayD9);
   border-radius: 3px 3px 0 0;
-  /* width: 840px; */
 }
 
 .input {
@@ -27,10 +26,6 @@
   outline: 1px solid var(--orange);
 }
 
-/* .input::placeholder {
-  font-size: 16px;
-  color: var(--gray99);
-} */
 
 .button {
   align-self: flex-end;
@@ -58,4 +53,4 @@
 .placeholderDescr {
   font-size: 16px;
   color: var(--gray99);
-}
+} */
