@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import styles from "./Post.css";
 import ReactDOM from "react-dom";
 import axios from "axios";
-import { CommentForm } from "../CommentForm";
+import { CommentPost } from "../CommentPost";
 import { Controls } from "../../Controls";
 import { title } from "process";
 import { TextContent } from "../TextContent";
@@ -89,7 +89,7 @@ export function PostthisContentHttp(postData: IPostProps) {
             dangerouslySetInnerHTML={{ __html: article.body_html }}
           />
         )}
-        <CommentForm />
+        <CommentPost />
       </div>
     </div>,
     node,

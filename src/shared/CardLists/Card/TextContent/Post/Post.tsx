@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import styles from "./Post.css";
 import ReactDOM from "react-dom";
-import { CommentForm } from "../CommentForm";
+import { CommentPost } from "../CommentPost";
 
 interface IPostProps {
   url?: string;
@@ -81,7 +81,7 @@ export function Post({ url, onClose }: IPostProps) {
           Laboriosam neque modi libero expedita, quos facere.
         </p>
       </div>
-      <CommentForm />
+      <CommentPost />
     </div>,
     node,
   );

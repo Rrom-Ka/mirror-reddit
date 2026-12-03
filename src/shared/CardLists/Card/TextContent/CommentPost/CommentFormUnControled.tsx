@@ -1,7 +1,7 @@
 import React, { FormEvent, useRef } from "react";
-import styles from "./CommentForm.css";
+import styles from "./CommentPost.css";
 
-export function CommentForm() {
+export function CommentPost() {
   //достаем value из textarea
   const ref = useRef<HTMLTextAreaElement>(null);
   function handleSubmit(event: FormEvent) {

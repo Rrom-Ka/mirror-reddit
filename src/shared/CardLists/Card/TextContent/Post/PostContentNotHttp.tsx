@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import styles from "./Post.css";
 import ReactDOM from "react-dom";
 import axios from "axios";
-import { CommentForm } from "../CommentForm";
+import { CommentPost } from "../CommentPost";
 import { Controls } from "../../Controls";
 import { TextContent } from "../TextContent";
 import { IPostContextData } from "../../../../../context/postContext";
@@ -45,7 +45,7 @@ export function PostContentNotHttp(postData: IPostProps) {
             dangerouslySetInnerHTML={{ __html: article.body_html }}
           />
         )}
-        <CommentForm />
+        <CommentPost />
       </div>
     </div>,
     node,

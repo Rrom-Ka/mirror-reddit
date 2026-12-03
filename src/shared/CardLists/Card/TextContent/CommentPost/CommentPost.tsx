@@ -1,12 +1,12 @@
 import React, { ChangeEvent, FormEvent, useContext, useState } from "react";
-import styles from "./CommentForm.css";
+import styles from "./CommentPost.css";
 import { commentConext } from "../../../../../context/commentContext";
 import { userContext } from "../../../../../context/userContext";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { CommentList, CommentListProps } from "../CommentList";
 import { CommentFiltr } from "../CommentFiltr";
 
-export function CommentForm() {
+export function CommentPost() {
   const userData = useContext(userContext);
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea из контекста
