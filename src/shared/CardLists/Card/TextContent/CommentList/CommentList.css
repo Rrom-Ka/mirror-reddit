@@ -11,18 +11,6 @@
   margin-bottom: 9px;
 }
 
-.menuItemsList {
-  display: flex;
-  flex-direction: row;
-  gap: 27px;
-}
-
-.menuItem {
-  display: flex;
-  flex-direction: row;
-  cursor: pointer;
-}
-
 .liga {
   display: flex;
   padding: 4px 7px;

@@ -1,0 +1,11 @@
+.menuItemsList {
+  display: flex;
+  flex-direction: row;
+  gap: 27px;
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+}
