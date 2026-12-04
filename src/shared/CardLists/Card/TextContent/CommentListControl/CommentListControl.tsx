@@ -22,8 +22,7 @@ export function CommentListControl() {
   const ref = useRef<HTMLDivElement>(null);
   useModalClose(ref, () => setIsModalOpened(false));
   //проверка наличия соттвествующего текга для загузки модального окна
-  // const node = document.getElementById("modal_post__form");
-  // if (!node) return null;
+
   return (
     <>
       <div className={styles.controlComment}>
@@ -73,8 +72,8 @@ export function CommentListControl() {
       </div>
       {isModalOpened && (
         <div className={styles.modalForm} ref={ref}>
-          {/* <CommentForm /> */}
-          <CommentFormUnControled />
+          <CommentForm />
+          {/* <CommentFormUnControled /> */}
         </div>
       )}
     </>
