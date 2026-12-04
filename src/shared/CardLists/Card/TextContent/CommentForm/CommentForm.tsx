@@ -1,10 +1,13 @@
-import React, { ChangeEvent, FormEvent, useContext } from "react";
+import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { userContext } from "../../../../../context/userContext";
 import { commentConext } from "../../../../../context/commentContext";
-
-export function CommentForm() {
+interface ICommentFormProps {
+  onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
+}
+export function CommentForm({ onTextareaMount }: ICommentFormProps) {
+  const refArea = useRef<HTMLTextAreaElement>(null);
   const userData = useContext(userContext);
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea из контекста
@@ -21,6 +24,7 @@ export function CommentForm() {
         className={styles.input}
         value={value}
         onChange={handleChange}
+        ref={onTextareaMount}
       />
       {/* //placeholder */}
       {!value && (

@@ -72,7 +72,7 @@ export function CommentListControl() {
       </div>
       {isModalOpened && (
         <div className={styles.modalForm} ref={ref}>
-          <CommentForm />
+          <CommentForm onTextareaMount={(textarea) => textarea?.focus()} />
           {/* <CommentFormUnControled /> */}
         </div>
       )}
