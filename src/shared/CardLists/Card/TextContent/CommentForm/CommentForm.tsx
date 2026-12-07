@@ -3,7 +3,7 @@ import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { userContext } from "../../../../../context/userContext";
 import { useDispatch, useSelector, useStore } from "react-redux";
-import { RootState, updateComment } from "../../../../../App";
+import { RootState, updateComment } from "../../../../../store";
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
 }

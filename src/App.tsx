@@ -12,37 +12,9 @@ import { PostContextProvider } from "./context/postContext";
 import { ActionCreator, AnyAction, createStore, Reducer } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
+import { rootReducer } from "./store";
 
 //REDUX
-export type RootState = {
-  commentText: string;
-};
-//первое наполнение
-const initialState: RootState = {
-  commentText: "Привет, Skillbox!",
-};
-
-//ГЕНЕРАТОР ЭКШЕНОВ
-const UPDATE_COMMENT = "UPDATE_COMMENT";
-//ф-я принимает текст возвращает объект
-export const updateComment: ActionCreator<AnyAction> = (text) => ({
-  type: UPDATE_COMMENT,
-  text,
-});
-//корневой редюсер
-const rootReducer: Reducer<RootState> = (state = initialState, action) => {
-  switch (action.type) {
-    case UPDATE_COMMENT:
-      //если подошел перзаписываем
-      return {
-        ...state,
-        commentText: action.text,
-      };
-    default:
-      return state; //если никакой экшин редюсер не подошол вернет не изменнеый стате
-  }
-  //reducr возвращает изменнеый стайт
-};
 
 //создаем СТОР
 //createStore - содержит редюсер(ф-я)
