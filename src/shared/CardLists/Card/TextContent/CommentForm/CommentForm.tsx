@@ -2,7 +2,6 @@ import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { userContext } from "../../../../../context/userContext";
-import { commentConext } from "../../../../../context/commentContext";
 import { useDispatch, useSelector, useStore } from "react-redux";
 import { RootState, updateComment } from "../../../../../App";
 interface ICommentFormProps {
@@ -23,9 +22,6 @@ export function CommentForm({ onTextareaMount }: ICommentFormProps) {
   //ACTION
   const dispatch = useDispatch();
   //--------------
-  //не РЕДАКС
-  //достаем value из textarea из контекста
-  // const { value, onChange } = useContext(commentConext);
 
   //-------------REDUX
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
@@ -33,10 +29,7 @@ export function CommentForm({ onTextareaMount }: ICommentFormProps) {
     dispatch(updateComment(event.target.value));
     // dispatch({ type: "UPDATE_COMMENT", text: event.target.value });
   }
-  //не РЕДАКС
-  // function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
-  //   onChange(event.target.value);
-  // }
+
   function handleSubmit(event: FormEvent) {
     console.log(value, "123");
   }
