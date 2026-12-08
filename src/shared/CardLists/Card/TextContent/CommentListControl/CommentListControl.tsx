@@ -9,6 +9,7 @@ import { CommentForm } from "../CommentForm";
 import ReactDOM from "react-dom";
 import { useModalClose } from "../../../../../utils/hooks/useModalClose";
 import { CommentFormUnControled } from "../CommentForm/CommentFormUnControled";
+import { CommentFormContainer } from "../CommentFormContainer";
 
 export function CommentListControl() {
   const [isModalOpened, setIsModalOpened] = useState(false);
@@ -72,7 +73,9 @@ export function CommentListControl() {
       </div>
       {isModalOpened && (
         <div className={styles.modalForm} ref={ref}>
-          <CommentForm onTextareaMount={(textarea) => textarea?.focus()} />
+          <CommentFormContainer
+            onTextareaMount={(textarea) => textarea?.focus()}
+          />
           {/* <CommentFormUnControled /> */}
         </div>
       )}

@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./CommentPost.css";
 import { CommentList } from "../CommentList";
 import { CommentFiltr } from "../CommentFiltr";
-import { CommentForm } from "../CommentForm";
+import { CommentFormContainer } from "../CommentFormContainer";
 
 export function CommentPost() {
   let comentList: string =
@@ -11,7 +11,7 @@ export function CommentPost() {
 
   return (
     <>
-      <CommentForm />
+      <CommentFormContainer />
       {comentList !== undefined && (
         <>
           <CommentFiltr />
