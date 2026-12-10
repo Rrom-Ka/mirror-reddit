@@ -32,6 +32,7 @@ export function CommentFormContainer({ onTextareaMount }: ICommentFormProps) {
   }
   return (
     <CommentForm
+      onTextareaMount={onTextareaMount}
       value={value}
       onChange={handleChange}
       onSubmit={handleSubmit}

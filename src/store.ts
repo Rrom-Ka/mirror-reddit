@@ -16,6 +16,7 @@ export const updateComment: ActionCreator<AnyAction> = (text) => ({
   type: UPDATE_COMMENT,
   text,
 });
+
 //корневой редюсер
 export const rootReducer: Reducer<RootState> = (state = initialState, action) => {
   switch (action.type) {
