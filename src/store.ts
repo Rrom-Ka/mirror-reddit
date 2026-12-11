@@ -11,7 +11,7 @@ export type RootState = {
 };
 //первое наполнение
 const initialState: RootState = {
-  commentText: "Привет, Skillbox!",
+  commentText: "",
   token:undefined,
   userData:{}
 };

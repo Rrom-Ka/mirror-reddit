@@ -2,10 +2,12 @@ import React, { FormEvent, useContext, useRef, useState } from "react";
 import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { userContext } from "../../../../../context/userContext";
+import { useUserData } from "../../../../../utils/hooks/useUserData";
 
 export function CommentFormUnControled() {
   const [value, setValue] = useState<string | undefined>(undefined);
-  const userData = useContext(userContext);
+  // const userData = useContext(userContext);
+  const [userData] = useUserData();
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea
   const ref = useRef<HTMLTextAreaElement>(null);

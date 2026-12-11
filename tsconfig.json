@@ -17,5 +17,5 @@
     "forceConsistentCasingInFileNames": true,
     "types":["jest", "node"]
   },
-  "exclude": ["node_modules", "bin", "cfg", "webpack.config.js", "webpack.client.config.js", "webpack.server.config.js", "customTemplates"]
+  "exclude": ["node_modules", "dist", "bin", "cfg", "webpack.config.js", "webpack.client.config.js", "webpack.server.config.js", "customTemplates"]
 }

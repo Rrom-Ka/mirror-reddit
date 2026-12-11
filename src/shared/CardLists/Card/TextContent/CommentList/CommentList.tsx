@@ -8,6 +8,7 @@ import { Text } from "../../../../HOC/Text";
 import { postContextList } from "../../../../../context/postContextList";
 import { MetaData } from "../MetaData";
 import { CommentListControl } from "../CommentListControl";
+import { useUserData } from "../../../../../utils/hooks/useUserData";
 export interface CommentListProps {
   comentList: string;
 }
@@ -15,7 +16,8 @@ export interface CommentListProps {
 export function CommentList({ comentList }: CommentListProps) {
   const postData = useContext(postContextList);
   console.log(postData, "comentList");
-  const userData = useContext(userContext);
+  // const userData = useContext(userContext);
+  const [userData] = useUserData();
   return (
     <div className={styles.commentlist}>
       <div className={styles.headerComment}>

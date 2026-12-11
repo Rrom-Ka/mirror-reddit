@@ -5,12 +5,14 @@ import { userContext } from "../../../../../context/userContext";
 import { useDispatch, useSelector, useStore } from "react-redux";
 import { RootState, updateComment } from "../../../../../store";
 import { CommentForm } from "../CommentForm/CommentForm";
+import { useUserData } from "../../../../../utils/hooks/useUserData";
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
 }
 export function CommentFormContainer({ onTextareaMount }: ICommentFormProps) {
   const refArea = useRef<HTMLTextAreaElement>(null);
-  const userData = useContext(userContext);
+  // const userData = useContext(userContext);
+  const [userData] = useUserData();
   const nameUser = userData.name ? userData.name : "Аноним";
   //-------------REDUX
   //получем доступ к стор

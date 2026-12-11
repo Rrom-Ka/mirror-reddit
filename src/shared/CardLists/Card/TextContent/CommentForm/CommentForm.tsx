@@ -1,6 +1,7 @@
 import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { userContext } from "../../../../../context/userContext";
+import { useUserData } from "../../../../../utils/hooks/useUserData";
 
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
@@ -14,7 +15,8 @@ export function CommentForm({
   onChange,
   onSubmit,
 }: ICommentFormProps) {
-  const userData = useContext(userContext);
+  // const userData = useContext(userContext);
+  const [userData] = useUserData();
   const nameUser = userData.name ? userData.name : "Аноним";
 
   return (

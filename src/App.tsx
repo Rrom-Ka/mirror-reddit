@@ -28,16 +28,16 @@ function AppCoponent() {
   return (
     <Provider store={store}>
       {/* <tokenContext.Provider value={token}> */}
-      <UserContextProvider>
-        <PostContextProvider>
-          <Layout>
-            <Header />
-            <Content>
-              <CardLists />
-            </Content>
-          </Layout>
-        </PostContextProvider>
-      </UserContextProvider>
+      {/* <UserContextProvider> */}
+      <PostContextProvider>
+        <Layout>
+          <Header />
+          <Content>
+            <CardLists />
+          </Content>
+        </Layout>
+      </PostContextProvider>
+      {/* </UserContextProvider> */}
       {/* </tokenContext.Provider> */}
     </Provider>
   );

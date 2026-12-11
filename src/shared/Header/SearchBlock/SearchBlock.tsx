@@ -19,7 +19,8 @@ export function SearchBlock() {
   // const dispatch = useDispatch();
 
   //конетекст
-  const userData = useContext(userContext);
+  // const userData2 = useContext(userContext);
+  const [userData] = useUserData();
   return (
     <div className={style.searchBlock}>
       <UserBlock avatarSrc={userData.iconImg} username={userData.name} />
