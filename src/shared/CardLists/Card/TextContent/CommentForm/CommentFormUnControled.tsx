@@ -2,10 +2,14 @@ import React, { FormEvent, useContext, useRef, useState } from "react";
 import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../../store";
 
 export function CommentFormUnControled() {
   const [value, setValue] = useState<string | undefined>(undefined);
-  const [userData] = useUserData();
+  const userData = useSelector<RootState, RootState["userData"]>(
+    (state) => state.userData,
+  );
   const nameUser = userData.name ? userData.name : "Аноним";
   //достаем value из textarea
   const ref = useRef<HTMLTextAreaElement>(null);

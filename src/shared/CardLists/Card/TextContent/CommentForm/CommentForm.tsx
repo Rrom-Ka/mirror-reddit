@@ -1,6 +1,8 @@
 import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../../store";
 
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
@@ -14,7 +16,9 @@ export function CommentForm({
   onChange,
   onSubmit,
 }: ICommentFormProps) {
-  const [userData] = useUserData();
+  const userData = useSelector<RootState, RootState["userData"]>(
+    (state) => state.userData,
+  );
   const nameUser = userData.name ? userData.name : "Аноним";
 
   return (

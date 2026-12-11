@@ -8,9 +8,9 @@ interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
 }
 export function CommentFormContainer({ onTextareaMount }: ICommentFormProps) {
-  const refArea = useRef<HTMLTextAreaElement>(null);
-  const [userData] = useUserData();
-  const nameUser = userData.name ? userData.name : "Аноним";
+  // const refArea = useRef<HTMLTextAreaElement>(null);
+
+  // const nameUser = userData.name ? userData.name : "Аноним";
   //-------------REDUX
   //получем доступ к стор
   //useSelector - принимает селектор
