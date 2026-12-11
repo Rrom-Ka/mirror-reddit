@@ -1,10 +1,5 @@
 import React, { useContext } from "react";
 import styles from "./CommentList.css";
-import { userContext } from "../../../../../context/userContext";
-import { EIcons, Icon } from "../../../../HOC/Icon";
-import { Ecolors, EcolorsVar } from "../../../../../types/Ecolors";
-import { Break } from "../../../../HOC/Break";
-import { Text } from "../../../../HOC/Text";
 import { postContextList } from "../../../../../context/postContextList";
 import { MetaData } from "../MetaData";
 import { CommentListControl } from "../CommentListControl";
@@ -16,7 +11,6 @@ export interface CommentListProps {
 export function CommentList({ comentList }: CommentListProps) {
   const postData = useContext(postContextList);
   console.log(postData, "comentList");
-  // const userData = useContext(userContext);
   const [userData] = useUserData();
   return (
     <div className={styles.commentlist}>

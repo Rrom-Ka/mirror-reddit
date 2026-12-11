@@ -5,11 +5,8 @@ import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { useToken, useTokenDispatch } from "./utils/hooks/useToken";
-import { tokenContext } from "./context/tokencontext";
-import { UserContextProvider } from "./context/userContext";
 import { PostContextProvider } from "./context/postContext";
-import { ActionCreator, AnyAction, createStore, Reducer } from "redux";
+import { createStore } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
 import { rootReducer } from "./store";
@@ -23,12 +20,8 @@ const store = createStore(rootReducer, composeWithDevTools());
 
 //\REDUX
 function AppCoponent() {
-  // const [token] = useToken();
-  // useTokenDispatch();
   return (
     <Provider store={store}>
-      {/* <tokenContext.Provider value={token}> */}
-      {/* <UserContextProvider> */}
       <PostContextProvider>
         <Layout>
           <Header />
@@ -37,8 +30,6 @@ function AppCoponent() {
           </Content>
         </Layout>
       </PostContextProvider>
-      {/* </UserContextProvider> */}
-      {/* </tokenContext.Provider> */}
     </Provider>
   );
 }

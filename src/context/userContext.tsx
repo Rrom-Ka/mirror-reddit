@@ -1,17 +1,17 @@
-import React, { Children } from "react";
-import { useUserData } from "../utils/hooks/useUserData";
+// import React, { Children } from "react";
+// import { useUserData } from "../utils/hooks/useUserData";
 
-export interface IUserContextData {
-  name?: string;
-  iconImg?: string;
-}
-export const userContext = React.createContext<IUserContextData>({});
+// export interface IUserContextData {
+//   name?: string;
+//   iconImg?: string;
+// }
+// export const userContext = React.createContext<IUserContextData>({});
 
-export function UserContextProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [data] = useUserData();
-  return <userContext.Provider value={data}>{children}</userContext.Provider>;
-}
+// export function UserContextProvider({
+//   children,
+// }: {
+//   children: React.ReactNode;
+// }) {
+//   const [data] = useUserData();
+//   return <userContext.Provider value={data}>{children}</userContext.Provider>;
+// }
