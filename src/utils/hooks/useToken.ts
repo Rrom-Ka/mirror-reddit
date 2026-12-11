@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
 export function useToken(){
     const [token, setToken] = useState("");
       useEffect(() => {
@@ -7,4 +8,13 @@ export function useToken(){
         }
       }, []);
       return [token]
+}
+
+export function useTokenDispatch(){
+  const dispatch=useDispatch()
+  useEffect(()=>{
+    if(window.__token__){
+      dispatch({type: 'SET_TOKEN', token:window.__token__})
+    }
+  }, [dispatch])
 }

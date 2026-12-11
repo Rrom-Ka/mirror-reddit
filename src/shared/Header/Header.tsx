@@ -5,7 +5,7 @@ import { ThreadTitle } from "./ThreadTitle";
 import { SortBlock } from "./SortBlock";
 
 interface IHeaderProps {
-  token: string;
+  token?: string;
 }
 
 export function Header({ token }: IHeaderProps) {
