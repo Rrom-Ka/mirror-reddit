@@ -25,21 +25,21 @@ export type RootState = {
   commentText: string;
   token:string|undefined;
   userData:IUUserData;
-  postData?: IPostsContextData
+  postsData?: IPostsContextData
 };
 //первое наполнение
 const initialState: RootState = {
   commentText: "",
   token:undefined,
   userData:{},
-  postData:{}
+  postsData:{}
 };
 
 //ГЕНЕРАТОР ЭКШЕНОВ
 const UPDATE_COMMENT = "UPDATE_COMMENT";
 const SET_TOKEN = "SET_TOKEN";
 const USER_DATA = "USER_DATA";
-const POST_DATA = "POST_DATA";
+const POSTs_DATA = "POSTs_DATA";
 //ф-я принимает текст возвращает объект
 export const updateComment: ActionCreator<AnyAction> = (text) => ({
   type: UPDATE_COMMENT,
@@ -55,7 +55,7 @@ export const updateUserData: ActionCreator<AnyAction> = (userData:IUUserData) =>
   userData,
 });
 export const updatePostData: ActionCreator<AnyAction> = (postData: IPostsContextData) => ({
-  type: POST_DATA,
+  type: POSTs_DATA,
   postData,
 });
 
@@ -80,7 +80,7 @@ export const rootReducer: Reducer<RootState> = (state = initialState, action) =>
         ...state,
         userData: action.userData,
       };
-    case POST_DATA:
+    case POSTs_DATA:
       //если подошел перзаписываем
       return {
         ...state,

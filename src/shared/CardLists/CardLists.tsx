@@ -8,7 +8,7 @@ import { IPostContextData, RootState } from "../../store";
 export function CardLists() {
   usePostsData();
   const postData = useSelector<RootState, IPostContextData[] | undefined>(
-    (state) => state.postData?.data,
+    (state) => state.postsData?.data,
   );
 
   return (

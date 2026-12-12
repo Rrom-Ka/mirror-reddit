@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { updatePostData } from "../../store";
 
 export function usePostsData(){
-    const [post, setPost] = useState({});
+    const [posts, setPosts] = useState({});
     const dispatch=useDispatch()
     useEffect(()=>{
         Axios
@@ -19,9 +19,9 @@ export function usePostsData(){
           icon_img: item.data?.sr_detail?.icon_img || "",
         }));
         dispatch(updatePostData({data: formattedPosts}))
-        setPost({ data: formattedPosts });
+        setPosts({ data: formattedPosts });
       })
       .catch(console.log)
     },[dispatch])
-    return [post]
+    return [posts]
 }
