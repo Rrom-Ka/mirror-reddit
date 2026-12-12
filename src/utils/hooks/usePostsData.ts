@@ -23,6 +23,5 @@ export function usePostsData(){
       })
       .catch(console.log)
     },[dispatch])
-    // dispatch(updatePostData(post))
     return [post]
 }
