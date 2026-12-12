@@ -1,7 +1,7 @@
 import Axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { updatePostData } from "../../store";
+import { updatePostsData } from "../../store";
 
 export function usePostsData(){
     const [posts, setPosts] = useState({});
@@ -18,7 +18,7 @@ export function usePostsData(){
           // Достаем icon_img из вложенного sr_detail на верхний уровень, как в вашем интерфейсе IPostContextData
           icon_img: item.data?.sr_detail?.icon_img || "",
         }));
-        dispatch(updatePostData({data: formattedPosts}))
+        dispatch(updatePostsData({data: formattedPosts}))
         setPosts({ data: formattedPosts });
       })
       .catch(console.log)
