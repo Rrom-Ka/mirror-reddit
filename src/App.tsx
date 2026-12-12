@@ -5,7 +5,6 @@ import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { PostContextProvider } from "./context/postContext";
 import { createStore } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
@@ -22,14 +21,12 @@ const store = createStore(rootReducer, composeWithDevTools());
 function AppCoponent() {
   return (
     <Provider store={store}>
-      <PostContextProvider>
-        <Layout>
-          <Header />
-          <Content>
-            <CardLists />
-          </Content>
-        </Layout>
-      </PostContextProvider>
+      <Layout>
+        <Header />
+        <Content>
+          <CardLists />
+        </Content>
+      </Layout>
     </Provider>
   );
 }

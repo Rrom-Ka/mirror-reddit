@@ -1,12 +1,11 @@
-import React, { useEffect } from "react";
+import React from "react";
 import styles from "./TextContent.css";
-import { usePostsData } from "../../../../utils/hooks/usePostsData";
-import { IPostContextData } from "../../../../context/postContext";
 import { Title } from "./Title";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/ru";
 import { MetaData } from "./MetaData";
+import { IPostContextData } from "../../../../store";
 // import { timeAgo } from "../../../../utils/js/timeAgo";
 
 dayjs.extend(relativeTime);

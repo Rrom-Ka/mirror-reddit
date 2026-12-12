@@ -1,10 +1,10 @@
 import React from "react";
 import styles from "./MetaData.css";
 import { usePostsData } from "../../../../../utils/hooks/usePostsData";
-import { IPostContextData } from "../../../../../context/postContext";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/ru";
+import { IPostContextData } from "../../../../../store";
 // import { timeAgo } from "../../../../utils/js/timeAgo";
 
 dayjs.extend(relativeTime);

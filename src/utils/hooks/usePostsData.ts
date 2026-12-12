@@ -1,12 +1,13 @@
 import Axios from "axios";
 import { useEffect, useState } from "react";
-
+import { useDispatch } from "react-redux";
+import { updatePostData } from "../../store";
 
 export function usePostsData(){
     const [post, setPost] = useState({});
+    const dispatch=useDispatch()
     useEffect(()=>{
         Axios
-        // .get("https://www.reddit.com/r/popular/best.json?sr_detail=true")
         .get("/api/posts")
         .then((resp) => {
         const children = resp.data?.data?.children || [];
@@ -17,17 +18,11 @@ export function usePostsData(){
           // Достаем icon_img из вложенного sr_detail на верхний уровень, как в вашем интерфейсе IPostContextData
           icon_img: item.data?.sr_detail?.icon_img || "",
         }));
-
+        dispatch(updatePostData({data: formattedPosts}))
         setPost({ data: formattedPosts });
       })
-        // .then((resp)=>{
-        //     const postData=resp.data
-        //     // console.log(postData)
-        //     setPost(resp.data?.data?.children || [])
-        // })
-        .catch(console.log)
-        
-    },[])
-
+      .catch(console.log)
+    },[dispatch])
+    // dispatch(updatePostData(post))
     return [post]
 }

@@ -5,9 +5,9 @@ import axios from "axios";
 import { CommentPost } from "../CommentPost";
 import { Controls } from "../../Controls";
 import { TextContent } from "../TextContent";
-import { IPostContextData } from "../../../../../context/postContext";
 import { useContentPostModal } from "../../../../../utils/hooks/useContentPostModal";
 import { useModalClose } from "../../../../../utils/hooks/useModalClose";
+import { IPostContextData } from "../../../../../store";
 
 interface IPostProps extends IPostContextData {
   onClose?: () => void;
