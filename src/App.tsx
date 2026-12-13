@@ -5,17 +5,27 @@ import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { createStore } from "redux";
+import { applyMiddleware, createStore, Middleware } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
 import { rootReducer } from "./store";
 
 //REDUX
-
+//MIDLEWAR
+//ф-я 1арг store(api midlewar)/ возарщает ф-ию с методом next/возвращает ф-ю с аргументом action
+const logger: Middleware = (store) => (next) => (action) => {
+  console.log("disparching:", action);
+  //для передачи экшена дальше вызвает ф-ю next()
+  const returnValue = next(action);
+  console.log("acrion after next:", returnValue);
+};
 //создаем СТОР
 //createStore - содержит редюсер(ф-я)
 //второй аргумент "composeWithDevTools" для отслеживания вredux devtools
-const store = createStore(rootReducer, composeWithDevTools());
+const store = createStore(
+  rootReducer,
+  composeWithDevTools(applyMiddleware(logger)),
+);
 
 //\REDUX
 function AppCoponent() {
