@@ -17,14 +17,26 @@ const logger: Middleware = (store) => (next) => (action) => {
   console.log("disparching:", action);
   //для передачи экшена дальше вызвает ф-ю next()
   const returnValue = next(action);
-  console.log("acrion after next:", returnValue);
+  //модификация актшиан
+  const returnValueupdate = next({ ...action, name: "vassa" });
+  console.log("acrion after next:", returnValueupdate);
+};
+const ping: Middleware = (store) => (next) => (action) => {
+  console.log("ping");
+  //для передачи экшена дальше вызвает ф-ю next()
+  next(action);
+};
+const pong: Middleware = (store) => (next) => (action) => {
+  console.log("pong");
+  //для передачи экшена дальше вызвает ф-ю next()
+  next(action);
 };
 //создаем СТОР
 //createStore - содержит редюсер(ф-я)
 //второй аргумент "composeWithDevTools" для отслеживания вredux devtools
 const store = createStore(
   rootReducer,
-  composeWithDevTools(applyMiddleware(logger)),
+  composeWithDevTools(applyMiddleware(ping, pong)),
 );
 
 //\REDUX
