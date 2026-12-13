@@ -12,32 +12,11 @@ import { rootReducer } from "./store";
 
 //REDUX
 //MIDLEWAR
-//ф-я 1арг store(api midlewar)/ возарщает ф-ию с методом next/возвращает ф-ю с аргументом action
-const logger: Middleware = (store) => (next) => (action) => {
-  console.log("disparching:", action);
-  //для передачи экшена дальше вызвает ф-ю next()
-  const returnValue = next(action);
-  //модификация актшиан
-  const returnValueupdate = next({ ...action, name: "vassa" });
-  console.log("acrion after next:", returnValueupdate);
-};
-const ping: Middleware = (store) => (next) => (action) => {
-  console.log("ping");
-  //для передачи экшена дальше вызвает ф-ю next()
-  next(action);
-};
-const pong: Middleware = (store) => (next) => (action) => {
-  console.log("pong");
-  //для передачи экшена дальше вызвает ф-ю next()
-  next(action);
-};
+
 //создаем СТОР
 //createStore - содержит редюсер(ф-я)
 //второй аргумент "composeWithDevTools" для отслеживания вredux devtools
-const store = createStore(
-  rootReducer,
-  composeWithDevTools(applyMiddleware(ping, pong)),
-);
+const store = createStore(rootReducer, composeWithDevTools(applyMiddleware()));
 
 //\REDUX
 function AppCoponent() {

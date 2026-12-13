@@ -29,6 +29,7 @@
     "react-redux": "7.2",
     "redux": "4.0",
     "redux-devtools-extension": "^2.13.9",
+    "redux-thunk": "2.3",
     "scheduler": "^0.19.1",
     "unique-names-generator": "^4.7.1"
   },
