@@ -22,15 +22,6 @@ const store = createStore(
   composeWithDevTools(applyMiddleware(thunk)),
 );
 
-export const timeout =
-  (ms: number): ThunkAction<void, RootState, unknown, Action<string>> =>
-  (dispatch, _getState) => {
-    dispatch({ type: "START" });
-    setTimeout(() => {
-      dispatch({ type: "FINISH" });
-    }, ms);
-  };
-
 //\REDUX
 function AppCoponent() {
   return (
