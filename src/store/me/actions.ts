@@ -26,9 +26,9 @@ export  const meRequestSuccess: ActionCreator<MeRequestSuccessActon>=(data:IUUse
 export const ME_REQUEST_ERROR='ME_REQUEST_ERROR'
 export type MeRequestErrorActon={
     type: typeof ME_REQUEST_ERROR;
-    error:Error
+    error:string
 }
-export  const meRequestError: ActionCreator<MeRequestErrorActon>=(error:Error)=>({
+export  const meRequestError: ActionCreator<MeRequestErrorActon>=(error:string)=>({
     type:ME_REQUEST_ERROR,
     error
 })

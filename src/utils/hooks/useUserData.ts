@@ -38,7 +38,7 @@ if (!token) {
       })
       .catch((error)=>{
         console.log('ERR useUserData',error)
-        dispatch(meRequestError(error))
+        dispatch(meRequestError(String(error)))
       });
   }, [token]);
 }

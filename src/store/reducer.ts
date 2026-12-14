@@ -2,6 +2,7 @@
 import { ActionCreator, AnyAction, Reducer } from "redux";
 import { IUUserData } from "../utils/hooks/useUserData";
 import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/actions";
+import { meReducer, MeState } from "./me/meReducer";
 
 export interface IPostContextData {
   author?: string;
@@ -28,7 +29,7 @@ export type RootState = {
   userData:IUUserData;
   postsData?: IPostsContextData;
   postData:IPostContextData;
-  me:{}
+  me:MeState
 };
 //первое наполнение
 const initialState: RootState = {
@@ -37,7 +38,11 @@ const initialState: RootState = {
   userData:{},
   postsData:{},
   postData:{},
-  me:{}
+  me:{
+    loading:false,
+    error:  '',
+    data:{}
+  }
 };
 
 //ГЕНЕРАТОР ЭКШЕНОВ
