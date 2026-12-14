@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./Preview.css";
-import { IPostContextData } from "../../../../store";
+import { IPostContextData } from "../../../../store/reducer";
 
 export function Preview({ thumbnail }: IPostContextData) {
   return (

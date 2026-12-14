@@ -1,7 +1,7 @@
 import Axios from "axios";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { updatePostsData } from "../../store";
+import { updatePostsData } from "../../store/reducer";
 
 export function usePostsData(){
     const [posts, setPosts] = useState({});

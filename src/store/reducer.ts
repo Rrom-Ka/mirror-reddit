@@ -1,6 +1,6 @@
 //REDUX
 import { ActionCreator, AnyAction, Reducer } from "redux";
-import { IUUserData } from "./utils/hooks/useUserData";
+import { IUUserData } from "../utils/hooks/useUserData";
 
 export interface IPostContextData {
   author?: string;

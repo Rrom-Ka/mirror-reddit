@@ -6,7 +6,7 @@ import { CommentPost } from "../CommentPost";
 import { Controls } from "../../Controls";
 import { title } from "process";
 import { TextContent } from "../TextContent";
-import { IPostContextData } from "../../../../../store";
+import { IPostContextData } from "../../../../../store/reducer";
 
 interface IPostProps extends IPostContextData {
   onClose?: () => void;

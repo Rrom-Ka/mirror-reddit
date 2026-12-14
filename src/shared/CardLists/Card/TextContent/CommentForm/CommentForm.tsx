@@ -2,7 +2,7 @@ import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../../../store";
+import { RootState } from "../../../../../store/reducer";
 
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;

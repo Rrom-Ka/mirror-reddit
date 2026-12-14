@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { setToken } from "../../store";
+import { setToken } from "../../store/reducer";
 export function useToken(){
     const [token, setToken] = useState("");
       useEffect(() => {

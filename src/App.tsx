@@ -5,11 +5,11 @@ import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { Action, applyMiddleware, createStore, Middleware } from "redux";
+import { applyMiddleware, createStore } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
-import { rootReducer, RootState } from "./store";
-import thunk, { ThunkAction } from "redux-thunk";
+import { rootReducer } from "./store/reducer";
+import thunk from "redux-thunk";
 
 //REDUX
 //MIDLEWAR

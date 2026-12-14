@@ -5,7 +5,7 @@ import { Preview } from "./Preview";
 import { Menu } from "./Menu";
 import { Controls } from "./Controls";
 import { PostContextListProvider } from "../../../context/postContextList";
-import { IPostContextData } from "../../../store";
+import { IPostContextData } from "../../../store/reducer";
 
 export function Card(postData: IPostContextData) {
   const [isOpen, setIsOpen] = useState(false);

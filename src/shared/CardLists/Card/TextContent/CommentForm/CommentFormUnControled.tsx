@@ -3,7 +3,7 @@ import styles from "./CommentForm.css";
 import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../../../store";
+import { RootState } from "../../../../../store/reducer";
 
 export function CommentFormUnControled() {
   const [value, setValue] = useState<string | undefined>(undefined);

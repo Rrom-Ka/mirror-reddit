@@ -5,7 +5,7 @@ import { MetaData } from "../MetaData";
 import { CommentListControl } from "../CommentListControl";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../../../store";
+import { RootState } from "../../../../../store/reducer";
 export interface CommentListProps {
   comentList: string;
 }

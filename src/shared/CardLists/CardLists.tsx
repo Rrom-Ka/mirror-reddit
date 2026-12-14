@@ -3,7 +3,7 @@ import styles from "./CardLists.css";
 import { Card } from "./Card/Card";
 import { usePostsData } from "../../utils/hooks/usePostsData";
 import { useSelector } from "react-redux";
-import { IPostContextData, RootState } from "../../store";
+import { IPostContextData, RootState } from "../../store/reducer";
 
 export function CardLists() {
   usePostsData();

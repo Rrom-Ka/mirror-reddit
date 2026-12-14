@@ -1,12 +1,12 @@
 import Axios from "axios";
 import {  useEffect } from "react";
-import { RootState, updateUserData } from "../../store";
+import { RootState, updateUserData } from "../../store/reducer";
 import { useDispatch, useSelector } from "react-redux";
 //хук для получения данных порльзователя используя токен
 
 export interface IUUserData {
   name?: string;
-  iconImg?: string;
+  iconImg?: string; 
 }
 
 export function useUserData(){
@@ -21,6 +21,7 @@ export function useUserData(){
 if (!token) {
       return;
     }
+    dispatch({type:'ME_REQUEST'});
     Axios
       .get("https://api.github.com/user", {
         headers: { Authorization: `Bearer ${token}` },
@@ -31,7 +32,11 @@ if (!token) {
           name: userData.name || userData.login,
           iconImg: userData.avatar_url,
         }))
+        dispatch({type:'ME_REQUEST_SUCCESS'})
       })
-      .catch(console.log);
+      .catch((error)=>{
+        console.log(error)
+        dispatch({type:'ME_REQUEST_ERROR'})
+      });
   }, [token]);
 }

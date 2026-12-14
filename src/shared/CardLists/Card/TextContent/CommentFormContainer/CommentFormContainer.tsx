@@ -1,7 +1,7 @@
 import React, { ChangeEvent, FormEvent, useContext, useRef } from "react";
 import styles from "./CommentForm.css";
 import { useDispatch, useSelector, useStore } from "react-redux";
-import { RootState, updateComment } from "../../../../../store";
+import { RootState, updateComment } from "../../../../../store/reducer";
 import { CommentForm } from "../CommentForm/CommentForm";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
 interface ICommentFormProps {

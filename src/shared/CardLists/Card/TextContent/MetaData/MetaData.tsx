@@ -4,7 +4,7 @@ import { usePostsData } from "../../../../../utils/hooks/usePostsData";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/ru";
-import { IPostContextData } from "../../../../../store";
+import { IPostContextData } from "../../../../../store/reducer";
 // import { timeAgo } from "../../../../utils/js/timeAgo";
 
 dayjs.extend(relativeTime);
