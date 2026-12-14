@@ -5,11 +5,11 @@ import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { applyMiddleware, createStore, Middleware } from "redux";
+import { Action, applyMiddleware, createStore, Middleware } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
-import { rootReducer } from "./store";
-import thunk from "redux-thunk";
+import { rootReducer, RootState } from "./store";
+import thunk, { ThunkAction } from "redux-thunk";
 
 //REDUX
 //MIDLEWAR
@@ -21,6 +21,15 @@ const store = createStore(
   rootReducer,
   composeWithDevTools(applyMiddleware(thunk)),
 );
+
+export const timeout =
+  (ms: number): ThunkAction<void, RootState, unknown, Action<string>> =>
+  (dispatch, _getState) => {
+    dispatch({ type: "START" });
+    setTimeout(() => {
+      dispatch({ type: "FINISH" });
+    }, ms);
+  };
 
 //\REDUX
 function AppCoponent() {
