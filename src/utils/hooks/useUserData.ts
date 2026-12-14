@@ -2,7 +2,7 @@ import Axios from "axios";
 import {  useEffect } from "react";
 import { RootState, updateUserData } from "../../store/reducer";
 import { useDispatch, useSelector } from "react-redux";
-import { meRequest } from "../../store/me/actions";
+import { meRequest, meRequestError, meRequestSuccess } from "../../store/me/actions";
 //хук для получения данных порльзователя используя токен
 
 export interface IUUserData {
@@ -29,15 +29,16 @@ if (!token) {
       })
       .then((resp) => {
         const userData = resp.data;
-       dispatch(updateUserData({
+        const myUserData={
           name: userData.name || userData.login,
           iconImg: userData.avatar_url,
-        }))
-        dispatch({type:'ME_REQUEST_SUCCESS'})
+        }
+       dispatch(updateUserData(myUserData))
+        dispatch(meRequestSuccess(myUserData))
       })
       .catch((error)=>{
         console.log('ERR useUserData',error)
-        dispatch({type:'ME_REQUEST_ERROR'})
+        dispatch(meRequestError(error))
       });
   }, [token]);
 }
