@@ -11,6 +11,8 @@ export interface IUUserData {
 }
 
 export function useUserData(){
+  //получаем данные из стейта
+  const data =useSelector<RootState, IUUserData>(state=>state.me.data)
     //рлдучаем токен
      const token = useSelector<RootState, RootState["token"]>(
     (state: RootState) => state.token,
@@ -19,10 +21,8 @@ export function useUserData(){
        
     //Проверка наличия токена
   useEffect(() => {
-if (!token) {
-      return;
-    }
-    dispatch(meRequest());
+if (!token) return;
+        dispatch(meRequest());
     Axios
       .get("https://api.github.com/user", {
         headers: { Authorization: `Bearer ${token}` },
@@ -33,7 +33,7 @@ if (!token) {
           name: userData.name || userData.login,
           iconImg: userData.avatar_url,
         }
-       dispatch(updateUserData(myUserData))
+      //  dispatch(updateUserData(myUserData))
         dispatch(meRequestSuccess(myUserData))
       })
       .catch((error)=>{
@@ -41,4 +41,5 @@ if (!token) {
         dispatch(meRequestError(String(error)))
       });
   }, [token]);
+  return [data]
 }
