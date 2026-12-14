@@ -9,6 +9,7 @@ import { applyMiddleware, createStore, Middleware } from "redux";
 import { Provider } from "react-redux";
 import { composeWithDevTools } from "redux-devtools-extension";
 import { rootReducer } from "./store";
+import thunk from "redux-thunk";
 
 //REDUX
 //MIDLEWAR
@@ -16,7 +17,10 @@ import { rootReducer } from "./store";
 //создаем СТОР
 //createStore - содержит редюсер(ф-я)
 //второй аргумент "composeWithDevTools" для отслеживания вredux devtools
-const store = createStore(rootReducer, composeWithDevTools(applyMiddleware()));
+const store = createStore(
+  rootReducer,
+  composeWithDevTools(applyMiddleware(thunk)),
+);
 
 //\REDUX
 function AppCoponent() {
