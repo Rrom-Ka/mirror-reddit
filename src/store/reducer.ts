@@ -1,6 +1,7 @@
 //REDUX
 import { ActionCreator, AnyAction, Reducer } from "redux";
 import { IUUserData } from "../utils/hooks/useUserData";
+import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/actions";
 
 export interface IPostContextData {
   author?: string;
@@ -27,6 +28,7 @@ export type RootState = {
   userData:IUUserData;
   postsData?: IPostsContextData;
   postData:IPostContextData;
+  me:{}
 };
 //первое наполнение
 const initialState: RootState = {
@@ -34,41 +36,68 @@ const initialState: RootState = {
   token:undefined,
   userData:{},
   postsData:{},
-  postData:{}
+  postData:{},
+  me:{}
 };
 
 //ГЕНЕРАТОР ЭКШЕНОВ
 const UPDATE_COMMENT = "UPDATE_COMMENT";
-const SET_TOKEN = "SET_TOKEN";
-const USER_DATA = "USER_DATA";
-const POSTs_DATA = "POSTs_DATA";
-const POST_DATA = "POST_DATA";
+type UpdateCommentAction={
+  type:typeof UPDATE_COMMENT;
+  text:string
+}
 //ф-я принимает текст возвращает объект
-export const updateComment: ActionCreator<AnyAction> = (text) => ({
+export const updateComment: ActionCreator<UpdateCommentAction> = (text) => ({
   type: UPDATE_COMMENT,
   text,
 });
-export const setToken: ActionCreator<AnyAction> = (token:string|undefined) => ({
+
+const SET_TOKEN = "SET_TOKEN";
+type SetTokenAction={
+  type: typeof SET_TOKEN;
+  token: string |undefined;
+}
+export const setToken: ActionCreator<SetTokenAction> = (token:string|undefined) => ({
   type:SET_TOKEN,
   token,
 });
 
-export const updateUserData: ActionCreator<AnyAction> = (userData:IUUserData) => ({
+
+const USER_DATA = "USER_DATA";
+type UpdateUserDataAction ={
+  type: typeof USER_DATA;
+  userData:IUUserData
+}
+export const updateUserData: ActionCreator<UpdateUserDataAction> = (userData:IUUserData) => ({
   type: USER_DATA,
   userData,
 });
 
-export const updatePostsData: ActionCreator<AnyAction> = (postsData: IPostsContextData) => ({
+
+const POSTs_DATA = "POSTs_DATA";
+type UpdatePostsDataAction={
+  type: typeof POSTs_DATA;
+  postsData:IPostsContextData
+}
+export const updatePostsData: ActionCreator<UpdatePostsDataAction> = (postsData: IPostsContextData) => ({
   type: POSTs_DATA,
   postsData,
 });
-export const updatePostData: ActionCreator<AnyAction> = (postData: IPostContextData) => ({
+
+const POST_DATA = "POST_DATA";
+type UpdatePostDataAction={
+  type: typeof POST_DATA;
+  postData:IPostContextData
+}
+
+export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IPostContextData) => ({
   type: POST_DATA,
   postData,
 });
+type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeRequestActon|MeRequestSuccessActon|MeRequestErrorActon
 
 //корневой редюсер
-export const rootReducer: Reducer<RootState> = (state = initialState, action) => {
+export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, action) => {
   switch (action.type) {
     case UPDATE_COMMENT:
       //если подошел перзаписываем
@@ -100,6 +129,14 @@ export const rootReducer: Reducer<RootState> = (state = initialState, action) =>
         ...state,
         postData: action.postData,
       };
+      //Композиция редюсеров 
+    case ME_REQUEST:
+    case ME_REQUEST_SUCCESS:
+    case ME_REQUEST_ERROR:
+      return {
+        ...state,
+        me: meReducer(state.me, action)
+      }
     default:
       return state; //если никакой экшин редюсер не подошол вернет не изменнеый стате
   }
