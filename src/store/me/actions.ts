@@ -1,5 +1,8 @@
-import { ActionCreator } from "redux"
+import { Action, ActionCreator } from "redux"
 import { IUUserData } from "../../utils/hooks/useUserData"
+import { ThunkAction } from "redux-thunk"
+import { RootState } from "../reducer"
+import Axios from "axios"
 //ME_REQUEST
 export const ME_REQUEST='ME_REQUEST' //константа
 //тип экшена который будет отдавться экшине креатером
@@ -32,3 +35,27 @@ export  const meRequestError: ActionCreator<MeRequestErrorActon>=(error:string)=
     type:ME_REQUEST_ERROR,
     error
 })
+
+//акшин креатор создает фанк
+//типизация из документрации (можно в отдельный тип) ThunkAction<void, RootState, unknown, Action<string>>
+//ф-я кот возвращает фанк
+export const meRequestAsync=(): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
+    dispatch(meRequest());
+    Axios
+      .get("https://api.github.com/user", {
+        headers: { Authorization: `Bearer ${getState().token}` },
+      })
+      .then((resp) => {
+        const userData = resp.data;
+        const myUserData={
+          name: userData.name || userData.login,
+          iconImg: userData.avatar_url,
+        }
+      //  dispatch(updateUserData(myUserData))
+        dispatch(meRequestSuccess(myUserData))
+      })
+      .catch((error)=>{
+        console.log('ERR useUserData',error)
+        dispatch(meRequestError(String(error)))
+      });
+}
