@@ -2,12 +2,16 @@ import React from "react";
 import style from "./SearchBlock.css";
 import { UserBlock } from "./UserBlock.tsx";
 import { useUserData } from "../../../utils/hooks/useUserData";
-import { useTokenDispatch } from "../../../utils/hooks/useToken";
+import {
+  useTokenDispatch,
+  useTokenDispatchLocalStorage,
+} from "../../../utils/hooks/useToken";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../store/reducer";
 
 export function SearchBlock() {
-  useTokenDispatch();
+  // useTokenDispatch();
+  useTokenDispatchLocalStorage();
   // useUserData();
   const { data, loading } = useUserData();
   // const dispatch = useDispatch();

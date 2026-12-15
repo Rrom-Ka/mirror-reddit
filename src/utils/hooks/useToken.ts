@@ -20,3 +20,13 @@ export function useTokenDispatch(){
     }
   }, [dispatch])
 }
+export function useTokenDispatchLocalStorage(){
+  const dispatch=useDispatch()
+   useEffect(()=>{
+    const token =localStorage.getItem('token') ||window.__token__;
+    dispatch(setToken(token))
+    if(token){
+    localStorage.setItem('token', token)
+    }
+  }, [dispatch])
+}
