@@ -9,7 +9,7 @@ import { RootState } from "../../../store/reducer";
 export function SearchBlock() {
   useTokenDispatch();
   // useUserData();
-  const [data] = useUserData();
+  const { data, loading } = useUserData();
   // const dispatch = useDispatch();
   // dispatch({ type: "USER_DATA", userData: useUserData() });
   const userData = useSelector<RootState, RootState["userData"]>(
@@ -18,7 +18,11 @@ export function SearchBlock() {
   console.log("userData1", userData);
   return (
     <div className={style.searchBlock}>
-      <UserBlock avatarSrc={data.iconImg} username={data.name} />
+      <UserBlock
+        avatarSrc={data.iconImg}
+        username={data.name}
+        loading={loading}
+      />
       {/* <UserBlock avatarSrc={userData.iconImg} username={userData.name} /> */}
     </div>
   );

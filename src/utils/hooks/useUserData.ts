@@ -13,7 +13,9 @@ export interface IUUserData {
 export function useUserData(){
   //получаем данные из стейта
   const data =useSelector<RootState, IUUserData>(state=>state.me.data)
-    //рлдучаем токен
+  //получаем лоадинг
+  const loading =useSelector<RootState, boolean>(state=>state.me.loading)
+    //получаем токен
      const token = useSelector<RootState, RootState["token"]>(
     (state: RootState) => state.token,
   );
@@ -24,5 +26,7 @@ export function useUserData(){
 if (!token) return;
     dispatch(meRequestAsync())
   }, [token]);
-  return [data]
+  return {
+    data, loading
+  }
 }

@@ -8,9 +8,10 @@ import { Ecolors } from "../../../../types/Ecolors";
 interface IUserBlockProps {
   avatarSrc?: string;
   username?: string;
+  loading?: boolean;
 }
 
-export function UserBlock({ avatarSrc, username }: IUserBlockProps) {
+export function UserBlock({ avatarSrc, username, loading }: IUserBlockProps) {
   return (
     <a
       href={`https://github.com/login/oauth/authorize?client_id=${process.env.CLIENT_ID}&redirect_uri=http://localhost:3000/auth&state=random_string&scope=read:user`}
@@ -27,9 +28,15 @@ export function UserBlock({ avatarSrc, username }: IUserBlockProps) {
       </div>
       <div className={styles.username}>
         <Break size={12} />
-        <Text size={20} color={username ? Ecolors.black : Ecolors.gray99}>
-          {username || "Аноним"}
-        </Text>
+        {loading ? (
+          <Text size={20} color={Ecolors.gray99}>
+            Loader...
+          </Text>
+        ) : (
+          <Text size={20} color={username ? Ecolors.black : Ecolors.gray99}>
+            {username || "Аноним"}
+          </Text>
+        )}
       </div>
     </a>
   );
