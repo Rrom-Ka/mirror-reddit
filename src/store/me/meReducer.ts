@@ -1,5 +1,5 @@
 import { Reducer } from "react";
-import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./actions";
+import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./meActions";
 import { IUUserData } from "../../utils/hooks/useUserData";
 
 export type MeState={

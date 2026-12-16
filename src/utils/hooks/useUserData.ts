@@ -2,7 +2,7 @@ import Axios from "axios";
 import {  useEffect } from "react";
 import { RootState } from "../../store/reducer";
 import { useDispatch, useSelector } from "react-redux";
-import { meRequestAsync } from "../../store/me/actions";
+import { meRequestAsync } from "../../store/me/meActions";
 //хук для получения данных порльзователя используя токен
 
 export interface IUUserData {

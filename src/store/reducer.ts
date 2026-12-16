@@ -1,7 +1,7 @@
 //REDUX
 import { ActionCreator, AnyAction, Reducer } from "redux";
 import { IUUserData } from "../utils/hooks/useUserData";
-import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/actions";
+import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/meActions";
 import { meReducer, MeState } from "./me/meReducer";
 
 export interface IPostContextData {
