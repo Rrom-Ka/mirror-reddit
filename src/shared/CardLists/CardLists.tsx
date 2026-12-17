@@ -1,24 +1,25 @@
-import React, { useContext } from "react";
+import React from "react";
 import styles from "./CardLists.css";
 import { Card } from "./Card/Card";
 import { usePostsData } from "../../utils/hooks/usePostsData";
-import { useSelector } from "react-redux";
-import { IPostContextData, RootState } from "../../store/reducer";
+import { IPostContextData } from "../../store/reducer";
+import { Text } from "../HOC/Text";
+import { Ecolors } from "../../types/Ecolors";
 
 export function CardLists() {
   const { posts, loading } = usePostsData();
-  // const postData = useSelector<RootState, IPostContextData[] | undefined>(
-  //   (state) => state.postsData?.postsData,
-  // );
-
-  console.log("CardLists - posts", posts);
 
   return (
     <ul className={styles.cardLists}>
-      {posts &&
+      {loading ? (
+        <Text size={20} color={Ecolors.gray99}>
+          Loader...
+        </Text>
+      ) : (
         posts.data.map((item: IPostContextData) => (
           <Card key={item.id} {...item} />
-        ))}
+        ))
+      )}
     </ul>
   );
 }
