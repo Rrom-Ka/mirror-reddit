@@ -7,6 +7,8 @@ import { TokenActions, tokenReducer, TokenState } from "./token/tokenReducer";
 import { TOKEN_REQUEST, TOKEN_REQUEST_ERROR, TOKEN_REQUEST_SUCCESS } from "./token/tokenActions";
 import { PostsActions, postsReducer, PostsState } from "./posts/postsReducer";
 import { POSTS_REQUEST, POSTS_REQUEST_ERROR, POSTS_REQUEST_SUCCESS } from "./posts/postsActions";
+import { modalPostActions, modalPostReducer, modalPostState } from "./modalPost/modalPostReducer";
+import { MODAL_POST_REQUEST, MODAL_POST_REQUEST_ERROR, MODAL_POST_REQUEST_SUCCESS } from "./modalPost/modalPostActions";
 
 export interface IPostContextData {
   author?: string;
@@ -34,7 +36,7 @@ export type RootState = {
   token:TokenState;
   userData:IUUserData;
   postsData: PostsState;
-  postData:IPostContextData;
+  postData:modalPostState;
   me:MeState
 };
 //первое наполнение
@@ -51,7 +53,11 @@ const initialState: RootState = {
     error:  '',
     postsData:{data:[]}
   },
-  postData:{},
+  postData:{
+    loading:false,
+    error:  '',
+    data:{body_html:''}
+  },
   me:{
     loading:false,
     error:  '',
@@ -93,7 +99,7 @@ export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IP
   type: POST_DATA,
   postData,
 });
-type MyAction = UpdateCommentAction|UpdatePostDataAction|MeActions|TokenActions|PostsActions
+type MyAction = UpdateCommentAction|MeActions|TokenActions|PostsActions|modalPostActions
 // type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
 
 //корневой редюсер
@@ -118,7 +124,7 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
       return {
         ...state,
         token: tokenReducer(state.token, action)
-      }
+      };
 
          //Композиция ассинхронных редюсеров списка постов
     case POSTS_REQUEST:
@@ -127,13 +133,21 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
       return {
         ...state,
         postsData: postsReducer(state.postsData, action)
-      }
-    case POST_DATA:
-      //если подошел перзаписываем
+      };
+             //Композиция ассинхронных редюсеров одного поста
+    case MODAL_POST_REQUEST:
+    case MODAL_POST_REQUEST_SUCCESS:
+    case MODAL_POST_REQUEST_ERROR:
       return {
         ...state,
-        postData: action.postData,
-      };
+        postData: modalPostReducer(state.postData, action)
+      }
+    // case POST_DATA:
+    //   //если подошел перзаписываем
+    //   return {
+    //     ...state,
+    //     postData: action.postData,
+    //   };
       //Композиция ассинхронных редюсеров аватар
     case ME_REQUEST:
     case ME_REQUEST_SUCCESS:

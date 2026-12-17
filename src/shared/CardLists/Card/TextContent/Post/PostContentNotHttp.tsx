@@ -15,7 +15,7 @@ interface IPostProps extends IPostContextData {
 
 export function PostContentNotHttp(postData: IPostProps) {
   //запрос контента статьи и состояния его зугрузки
-  const { article, isLoading } = useContentPostModal(postData.id);
+  const { post, loading } = useContentPostModal(postData.id);
 
   // console.log("postData--PostthisContentHttp :", postData);
 
@@ -38,11 +38,11 @@ export function PostContentNotHttp(postData: IPostProps) {
       </div>
 
       <div className={styles.content}>
-        {isLoading && <p className={styles.descr}>Загружаем содержимое...</p>}
-        {article && (
+        {loading && <p className={styles.descr}>Загружаем содержимое...</p>}
+        {post && (
           <div
             className={styles.descr}
-            dangerouslySetInnerHTML={{ __html: article.body_html }}
+            dangerouslySetInnerHTML={{ __html: post.body_html }}
           />
         )}
         <CommentPost />
