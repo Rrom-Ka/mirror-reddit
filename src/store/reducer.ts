@@ -5,6 +5,8 @@ import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeReq
 import { MeActions, meReducer, MeState } from "./me/meReducer";
 import { TokenActions, tokenReducer, TokenState } from "./token/tokenReducer";
 import { TOKEN_REQUEST, TOKEN_REQUEST_ERROR, TOKEN_REQUEST_SUCCESS } from "./token/tokenActions";
+import { PostsActions, postsReducer, PostsState } from "./posts/postsReducer";
+import { POSTS_REQUEST, POSTS_REQUEST_ERROR, POSTS_REQUEST_SUCCESS } from "./posts/postsActions";
 
 export interface IPostContextData {
   author?: string;
@@ -21,7 +23,7 @@ export interface IPostContextData {
 }
 
 export interface IPostsContextData {
-  data?: IPostContextData[];
+  data: IPostContextData[];
 }
 
 export type Token = string | undefined;
@@ -31,7 +33,7 @@ export type RootState = {
   commentText: string;
   token:TokenState;
   userData:IUUserData;
-  postsData?: IPostsContextData;
+  postsData: PostsState;
   postData:IPostContextData;
   me:MeState
 };
@@ -44,7 +46,11 @@ const initialState: RootState = {
     token:undefined
   },
   userData:{},
-  postsData:{},
+  postsData:{
+    loading:false,
+    error:  '',
+    postsData:{data:[]}
+  },
   postData:{},
   me:{
     loading:false,
@@ -87,15 +93,15 @@ export const updateComment: ActionCreator<UpdateCommentAction> = (text) => ({
 // });
 
 
-const POSTs_DATA = "POSTs_DATA";
-type UpdatePostsDataAction={
-  type: typeof POSTs_DATA;
-  postsData:IPostsContextData
-}
-export const updatePostsData: ActionCreator<UpdatePostsDataAction> = (postsData: IPostsContextData) => ({
-  type: POSTs_DATA,
-  postsData,
-});
+// const POSTs_DATA = "POSTs_DATA";
+// type UpdatePostsDataAction={
+//   type: typeof POSTs_DATA;
+//   postsData:IPostsContextData
+// }
+// export const updatePostsData: ActionCreator<UpdatePostsDataAction> = (postsData: IPostsContextData) => ({
+//   type: POSTs_DATA,
+//   postsData,
+// });
 
 const POST_DATA = "POST_DATA";
 type UpdatePostDataAction={
@@ -107,7 +113,7 @@ export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IP
   type: POST_DATA,
   postData,
 });
-type MyAction = UpdateCommentAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
+type MyAction = UpdateCommentAction|UpdatePostDataAction|MeActions|TokenActions|PostsActions
 // type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
 
 //корневой редюсер
@@ -139,12 +145,20 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
     //     ...state,
     //     userData: action.userData,
     //   };
-    case POSTs_DATA:
-      //если подошел перзаписываем
+         //Композиция ассинхронных редюсеров аватар
+    case POSTS_REQUEST:
+    case POSTS_REQUEST_SUCCESS:
+    case POSTS_REQUEST_ERROR:
       return {
         ...state,
-        postsData: action.postsData,
-      };
+        postsData: postsReducer(state.postsData, action)
+      }
+    // case POSTs_DATA:
+    //   //если подошел перзаписываем
+    //   return {
+    //     ...state,
+    //     postsData: action.postsData,
+    //   };
     case POST_DATA:
       //если подошел перзаписываем
       return {

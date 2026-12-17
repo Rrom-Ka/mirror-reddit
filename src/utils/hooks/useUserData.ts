@@ -1,4 +1,3 @@
-import Axios from "axios";
 import {  useEffect } from "react";
 import { RootState, Token } from "../../store/reducer";
 import { useDispatch, useSelector } from "react-redux";
@@ -20,8 +19,6 @@ export function useUserData(){
     (state) => state.token.token,
   );
 
-  console.log('useUserData-token', token)
-  console.log('useUserData-data', data)
   const dispatch = useDispatch();
        
     //Проверка наличия токена

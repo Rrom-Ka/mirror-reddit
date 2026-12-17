@@ -1,4 +1,3 @@
-import { func } from "prop-types";
 import { useEffect, useState } from "react";
 import axios from "axios";
 

@@ -6,15 +6,17 @@ import { useSelector } from "react-redux";
 import { IPostContextData, RootState } from "../../store/reducer";
 
 export function CardLists() {
-  usePostsData();
-  const postData = useSelector<RootState, IPostContextData[] | undefined>(
-    (state) => state.postsData?.data,
-  );
+  const { posts, loading } = usePostsData();
+  // const postData = useSelector<RootState, IPostContextData[] | undefined>(
+  //   (state) => state.postsData?.postsData,
+  // );
+
+  console.log("CardLists - posts", posts);
 
   return (
     <ul className={styles.cardLists}>
-      {postData &&
-        postData.map((item: IPostContextData) => (
+      {posts &&
+        posts.data.map((item: IPostContextData) => (
           <Card key={item.id} {...item} />
         ))}
     </ul>
