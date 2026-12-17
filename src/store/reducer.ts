@@ -2,7 +2,9 @@
 import { ActionCreator, AnyAction, Reducer } from "redux";
 import { IUUserData } from "../utils/hooks/useUserData";
 import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/meActions";
-import { meReducer, MeState } from "./me/meReducer";
+import { MeActions, meReducer, MeState } from "./me/meReducer";
+import { TokenActions, tokenReducer, TokenState } from "./token/tokenReducer";
+import { TOKEN_REQUEST, TOKEN_REQUEST_ERROR, TOKEN_REQUEST_SUCCESS } from "./token/tokenActions";
 
 export interface IPostContextData {
   author?: string;
@@ -22,10 +24,12 @@ export interface IPostsContextData {
   data?: IPostContextData[];
 }
 
+export type Token = string | undefined;
+
 
 export type RootState = {
   commentText: string;
-  token:string|undefined;
+  token:TokenState;
   userData:IUUserData;
   postsData?: IPostsContextData;
   postData:IPostContextData;
@@ -34,7 +38,11 @@ export type RootState = {
 //первое наполнение
 const initialState: RootState = {
   commentText: "",
-  token:undefined,
+  token: {
+    loading:false,
+    error:  '',
+    token:undefined
+  },
   userData:{},
   postsData:{},
   postData:{},
@@ -57,26 +65,26 @@ export const updateComment: ActionCreator<UpdateCommentAction> = (text) => ({
   text,
 });
 
-const SET_TOKEN = "SET_TOKEN";
-type SetTokenAction={
-  type: typeof SET_TOKEN;
-  token: string |undefined;
-}
-export const setToken: ActionCreator<SetTokenAction> = (token:string|undefined) => ({
-  type:SET_TOKEN,
-  token,
-});
+// const SET_TOKEN = "SET_TOKEN";
+// type SetTokenAction={
+//   type: typeof SET_TOKEN;
+//   token: Token;
+// }
+// export const setToken: ActionCreator<SetTokenAction> = (token:Token) => ({
+//   type:SET_TOKEN,
+//   token,
+// });
 
 
-const USER_DATA = "USER_DATA";
-type UpdateUserDataAction ={
-  type: typeof USER_DATA;
-  userData:IUUserData
-}
-export const updateUserData: ActionCreator<UpdateUserDataAction> = (userData:IUUserData) => ({
-  type: USER_DATA,
-  userData,
-});
+// const USER_DATA = "USER_DATA";
+// type UpdateUserDataAction ={
+//   type: typeof USER_DATA;
+//   userData:IUUserData
+// }
+// export const updateUserData: ActionCreator<UpdateUserDataAction> = (userData:IUUserData) => ({
+//   type: USER_DATA,
+//   userData,
+// });
 
 
 const POSTs_DATA = "POSTs_DATA";
@@ -99,7 +107,8 @@ export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IP
   type: POST_DATA,
   postData,
 });
-type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeRequestActon|MeRequestSuccessActon|MeRequestErrorActon
+type MyAction = UpdateCommentAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
+// type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
 
 //корневой редюсер
 export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, action) => {
@@ -110,18 +119,26 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
         ...state,
         commentText: action.text,
       };
-    case SET_TOKEN:
-      //если подошел перзаписываем
+    // case SET_TOKEN:
+    //   //если подошел перзаписываем
+    //   return {
+    //     ...state,
+    //     token: action.token,
+    //   };
+      //Композиция ассинхронных редюсеров token
+    case TOKEN_REQUEST:
+    case TOKEN_REQUEST_SUCCESS:
+    case TOKEN_REQUEST_ERROR:
       return {
         ...state,
-        token: action.token,
-      };
-    case USER_DATA:
-      //если подошел перзаписываем
-      return {
-        ...state,
-        userData: action.userData,
-      };
+        token: tokenReducer(state.token, action)
+      }
+    // case USER_DATA:
+    //   //если подошел перзаписываем
+    //   return {
+    //     ...state,
+    //     userData: action.userData,
+    //   };
     case POSTs_DATA:
       //если подошел перзаписываем
       return {
@@ -134,7 +151,7 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
         ...state,
         postData: action.postData,
       };
-      //Композиция редюсеров 
+      //Композиция ассинхронных редюсеров аватар
     case ME_REQUEST:
     case ME_REQUEST_SUCCESS:
     case ME_REQUEST_ERROR:

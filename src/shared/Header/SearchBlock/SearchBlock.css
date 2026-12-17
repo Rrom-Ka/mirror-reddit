@@ -12,6 +12,17 @@
   /* проверить */
   /* margin: 0; */
 }
+
+.loaderTokin {
+  position: fixed;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 150px;
+  padding: 10px;
+  color: var(--orange);
+  border: 1px solid silver;
+}
 /* } */
 
 @media all and (min-width: 1024px) {

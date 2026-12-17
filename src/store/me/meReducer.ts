@@ -8,7 +8,7 @@ export type MeState={
     data: IUUserData
 }
 
-type MeActions = MeRequestActon|MeRequestSuccessActon|MeRequestErrorActon
+export type MeActions = MeRequestActon|MeRequestSuccessActon|MeRequestErrorActon
 export const meReducer: Reducer<MeState, MeActions>=(state, action)=>{
     switch(action.type){
         case ME_REQUEST:

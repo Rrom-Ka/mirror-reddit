@@ -1,31 +1,31 @@
 import { Reducer } from "react";
-import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./tokenActions";
-import { IUUserData } from "../../utils/hooks/useUserData";
+import { Token } from "../reducer";
+import { TOKEN_REQUEST, TOKEN_REQUEST_ERROR, TOKEN_REQUEST_SUCCESS, TokenRequestActon, TokenRequestErrorActon, TokenRequestSuccessActon } from "./tokenActions";
 
-export type MeState={
+export type TokenState={
     loading:boolean;
     error:string
-    data: IUUserData
+    token: Token
 }
 
-type MeActions = MeRequestActon|MeRequestSuccessActon|MeRequestErrorActon
-export const meReducer: Reducer<MeState, MeActions>=(state, action)=>{
+export type TokenActions = TokenRequestActon|TokenRequestSuccessActon|TokenRequestErrorActon
+export const tokenReducer: Reducer<TokenState, TokenActions>=(state, action)=>{
     switch(action.type){
-        case ME_REQUEST:
+        case TOKEN_REQUEST:
             return {
                 ...state,
                 loading:true//переключаем в тру
             };
-        case ME_REQUEST_ERROR:
+        case TOKEN_REQUEST_ERROR:
             return{
                 ...state,
                 error: action.error,
                 loading:false//переключаем в false
             }
-        case ME_REQUEST_SUCCESS:
+        case TOKEN_REQUEST_SUCCESS:
             return{
                 ...state,
-                data: action.data,
+                token: action.token,
                 loading:false//переключаем в false
             }
         default:
