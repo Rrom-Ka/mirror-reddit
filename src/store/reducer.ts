@@ -82,26 +82,6 @@ export const updateComment: ActionCreator<UpdateCommentAction> = (text) => ({
 // });
 
 
-// const USER_DATA = "USER_DATA";
-// type UpdateUserDataAction ={
-//   type: typeof USER_DATA;
-//   userData:IUUserData
-// }
-// export const updateUserData: ActionCreator<UpdateUserDataAction> = (userData:IUUserData) => ({
-//   type: USER_DATA,
-//   userData,
-// });
-
-
-// const POSTs_DATA = "POSTs_DATA";
-// type UpdatePostsDataAction={
-//   type: typeof POSTs_DATA;
-//   postsData:IPostsContextData
-// }
-// export const updatePostsData: ActionCreator<UpdatePostsDataAction> = (postsData: IPostsContextData) => ({
-//   type: POSTs_DATA,
-//   postsData,
-// });
 
 const POST_DATA = "POST_DATA";
 type UpdatePostDataAction={
@@ -139,13 +119,8 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
         ...state,
         token: tokenReducer(state.token, action)
       }
-    // case USER_DATA:
-    //   //если подошел перзаписываем
-    //   return {
-    //     ...state,
-    //     userData: action.userData,
-    //   };
-         //Композиция ассинхронных редюсеров аватар
+
+         //Композиция ассинхронных редюсеров списка постов
     case POSTS_REQUEST:
     case POSTS_REQUEST_SUCCESS:
     case POSTS_REQUEST_ERROR:
@@ -153,12 +128,6 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
         ...state,
         postsData: postsReducer(state.postsData, action)
       }
-    // case POSTs_DATA:
-    //   //если подошел перзаписываем
-    //   return {
-    //     ...state,
-    //     postsData: action.postsData,
-    //   };
     case POST_DATA:
       //если подошел перзаписываем
       return {
