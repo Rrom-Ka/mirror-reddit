@@ -82,18 +82,7 @@ export const setToken: ActionCreator<SetTokenAction> = (token:Token) => ({
   token,
 });
 
-// const POST_DATA = "POST_DATA";
-// type UpdatePostDataAction={
-//   type: typeof POST_DATA;
-//   postData:IPostContextData
-// }
-
-// export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IPostContextData) => ({
-//   type: POST_DATA,
-//   postData,
-// });
 type MyAction = UpdateCommentAction|MeActions|SetTokenAction|PostsActions|modalPostActions
-// type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
 
 //корневой редюсер
 export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, action) => {
