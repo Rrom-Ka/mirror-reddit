@@ -34,18 +34,3 @@ export function useTokenDispatchLocalStorage(){
     }
   }, [dispatch])
 }
-
-
-//через редюсер  сохранением в локальное хранилище
-// export function useTokenDispatchLocalStorageAsinc(){
-//   // const token =useSelector<RootState, Token>(state=>state.token.token)
-//   // console.log('token', token)
-//   const loading =useSelector<RootState, boolean>(state=>state.token.loading)
-//   const dispatch=useDispatch()
-//    useEffect(()=>{
-//     // if(!token) return
-//     dispatch(tokenRequestAsync())
-   
-//   }, [dispatch])
-//   return [loading]
-// }
