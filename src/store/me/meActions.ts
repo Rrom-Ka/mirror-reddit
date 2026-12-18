@@ -40,7 +40,7 @@ export  const meRequestError: ActionCreator<MeRequestErrorActon>=(error:string)=
 //типизация из документрации (можно в отдельный тип) ThunkAction<void, RootState, unknown, Action<string>>
 //ф-я кот возвращает фанк
 export const meRequestAsync=(): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
-      const token = getState().token.token;
+      const token = getState().token;
       console.log('me action token', token)
     // Не отправляем запрос, если токена ещё нет в сторе
     if (!token || token === undefined) {

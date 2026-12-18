@@ -16,7 +16,7 @@ export function useUserData(){
   const loading =useSelector<RootState, boolean>(state=>state.me.loading)
     //получаем токен
      const token = useSelector<RootState, Token>(
-    (state) => state.token.token,
+    (state) => state.token,
   );
 
   const dispatch = useDispatch();

@@ -1,7 +1,6 @@
-import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState, Token } from "../../store/reducer";
-import { tokenRequestAsync } from "../../store/token/tokenActions";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { setToken } from "../../store/reducer";
 
 //
 // export function useToken(){
@@ -24,29 +23,29 @@ import { tokenRequestAsync } from "../../store/token/tokenActions";
 //   }, [dispatch])
 // }
 
-// //через редюсер  сохранением в локальное хранилище
-// export function useTokenDispatchLocalStorage(){
-//   const dispatch=useDispatch()
-//    useEffect(()=>{
-//     const token =localStorage.getItem('token') ||window.__token__;
-//     dispatch(setToken(token))
-//     if(token){
-//     localStorage.setItem('token', token)
-//     }
-//   }, [dispatch])
-// }
+//через редюсер  сохранением в локальное хранилище
+export function useTokenDispatchLocalStorage(){
+  const dispatch=useDispatch()
+   useEffect(()=>{
+    const token = localStorage.getItem('token')===undefined ? window.__token__: localStorage.getItem('token')
+    dispatch(setToken(token))
+    if(token){
+    localStorage.setItem('token', token)
+    }
+  }, [dispatch])
+}
 
 
 //через редюсер  сохранением в локальное хранилище
-export function useTokenDispatchLocalStorageAsinc(){
-  // const token =useSelector<RootState, Token>(state=>state.token.token)
-  // console.log('token', token)
-  const loading =useSelector<RootState, boolean>(state=>state.token.loading)
-  const dispatch=useDispatch()
-   useEffect(()=>{
-    // if(!token) return
-    dispatch(tokenRequestAsync())
+// export function useTokenDispatchLocalStorageAsinc(){
+//   // const token =useSelector<RootState, Token>(state=>state.token.token)
+//   // console.log('token', token)
+//   const loading =useSelector<RootState, boolean>(state=>state.token.loading)
+//   const dispatch=useDispatch()
+//    useEffect(()=>{
+//     // if(!token) return
+//     dispatch(tokenRequestAsync())
    
-  }, [dispatch])
-  return [loading]
-}
+//   }, [dispatch])
+//   return [loading]
+// }

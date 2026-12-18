@@ -1,10 +1,8 @@
 //REDUX
-import { ActionCreator, AnyAction, Reducer } from "redux";
+import { ActionCreator, Reducer } from "redux";
 import { IUUserData } from "../utils/hooks/useUserData";
 import { ME_REQUEST, ME_REQUEST_ERROR, ME_REQUEST_SUCCESS, MeRequestActon, MeRequestErrorActon, MeRequestSuccessActon } from "./me/meActions";
 import { MeActions, meReducer, MeState } from "./me/meReducer";
-import { TokenActions, tokenReducer, TokenState } from "./token/tokenReducer";
-import { TOKEN_REQUEST, TOKEN_REQUEST_ERROR, TOKEN_REQUEST_SUCCESS } from "./token/tokenActions";
 import { PostsActions, postsReducer, PostsState } from "./posts/postsReducer";
 import { POSTS_REQUEST, POSTS_REQUEST_ERROR, POSTS_REQUEST_SUCCESS } from "./posts/postsActions";
 import { modalPostActions, modalPostReducer, modalPostState } from "./modalPost/modalPostReducer";
@@ -33,7 +31,7 @@ export type Token = string | undefined;
 
 export type RootState = {
   commentText: string;
-  token:TokenState;
+  token:Token;
   userData:IUUserData;
   postsData: PostsState;
   postData:modalPostState;
@@ -42,11 +40,7 @@ export type RootState = {
 //первое наполнение
 const initialState: RootState = {
   commentText: "",
-  token: {
-    loading:false,
-    error:  '',
-    token:undefined
-  },
+  token: undefined,
   userData:{},
   postsData:{
     loading:false,
@@ -77,15 +71,15 @@ export const updateComment: ActionCreator<UpdateCommentAction> = (text) => ({
   text,
 });
 
-// const SET_TOKEN = "SET_TOKEN";
-// type SetTokenAction={
-//   type: typeof SET_TOKEN;
-//   token: Token;
-// }
-// export const setToken: ActionCreator<SetTokenAction> = (token:Token) => ({
-//   type:SET_TOKEN,
-//   token,
-// });
+const SET_TOKEN = "SET_TOKEN";
+type SetTokenAction={
+  type: typeof SET_TOKEN;
+  token: Token;
+}
+export const setToken: ActionCreator<SetTokenAction> = (token:Token) => ({
+  type:SET_TOKEN,
+  token,
+});
 
 
 
@@ -99,7 +93,7 @@ export const updatePostData: ActionCreator<UpdatePostDataAction> = (postData: IP
   type: POST_DATA,
   postData,
 });
-type MyAction = UpdateCommentAction|MeActions|TokenActions|PostsActions|modalPostActions
+type MyAction = UpdateCommentAction|MeActions|SetTokenAction|PostsActions|modalPostActions
 // type MyAction = UpdateCommentAction|SetTokenAction|UpdateUserDataAction|UpdatePostsDataAction|UpdatePostDataAction|MeActions|TokenActions
 
 //корневой редюсер
@@ -111,20 +105,20 @@ export const rootReducer: Reducer<RootState, MyAction> = (state = initialState, 
         ...state,
         commentText: action.text,
       };
-    // case SET_TOKEN:
-    //   //если подошел перзаписываем
-    //   return {
-    //     ...state,
-    //     token: action.token,
-    //   };
-      //Композиция ассинхронных редюсеров token
-    case TOKEN_REQUEST:
-    case TOKEN_REQUEST_SUCCESS:
-    case TOKEN_REQUEST_ERROR:
+    case SET_TOKEN:
+      //если подошел перзаписываем
       return {
         ...state,
-        token: tokenReducer(state.token, action)
+        token: action.token,
       };
+      //Композиция ассинхронных редюсеров token
+    // case TOKEN_REQUEST:
+    // case TOKEN_REQUEST_SUCCESS:
+    // case TOKEN_REQUEST_ERROR:
+    //   return {
+    //     ...state,
+    //     token: tokenReducer(state.token, action)
+    //   };
 
          //Композиция ассинхронных редюсеров списка постов
     case POSTS_REQUEST:
