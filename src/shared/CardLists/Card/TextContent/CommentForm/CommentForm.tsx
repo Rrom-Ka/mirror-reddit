@@ -10,6 +10,7 @@ interface ICommentFormProps {
   onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
   onSubmit: (event: FormEvent) => void;
 }
+
 export function CommentForm({
   onTextareaMount,
   value,
