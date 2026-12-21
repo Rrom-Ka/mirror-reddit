@@ -63,6 +63,7 @@ export function CommentForm() {
         // aria-invalid={validateValue() ? true : undefined} //для отображения ошибки валидации
       />
       {touched &&
+        //если поторогано то можем вывести ошибку
         //  || valueTouched
         // validateValue() && <div>{validateValue()}</div>}
         valueError && <div>{valueError}</div>}

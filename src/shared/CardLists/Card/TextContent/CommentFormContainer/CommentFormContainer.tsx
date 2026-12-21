@@ -4,6 +4,7 @@ import { useDispatch, useSelector, useStore } from "react-redux";
 import { RootState, updateComment } from "../../../../../store/reducer";
 import { CommentForm } from "../CommentForm/CommentForm";
 import { useUserData } from "../../../../../utils/hooks/useUserData";
+import { CommentFormFormik } from "../CommentForm/CommentFormFormik";
 interface ICommentFormProps {
   onTextareaMount?: (element: HTMLTextAreaElement | null) => void;
 }
@@ -30,11 +31,14 @@ export function CommentFormContainer({ onTextareaMount }: ICommentFormProps) {
     console.log(value, "123");
   }
   return (
-    <CommentForm
-    // onTextareaMount={onTextareaMount}
-    // value={value}
-    // onChange={handleChange}
-    // onSubmit={handleSubmit}
-    />
+    <>
+      <CommentForm
+      /* // onTextareaMount={onTextareaMount}
+      // value={value}
+      // onChange={handleChange}
+      // onSubmit={handleSubmit} */
+      />
+      <CommentFormFormik />
+    </>
   );
 }
