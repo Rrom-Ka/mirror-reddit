@@ -38,7 +38,7 @@ export function CommentFormContainer({ onTextareaMount }: ICommentFormProps) {
       // onChange={handleChange}
       // onSubmit={handleSubmit} */
       />
-      <CommentFormFormik />
+      {/* <CommentFormFormik /> */}
     </>
   );
 }
