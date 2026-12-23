@@ -12,7 +12,7 @@ export type PostsRequestActon={
 export  const postsRequest: ActionCreator<PostsRequestActon>=()=>({
     type:POSTS_REQUEST
 })
-//SUCCESS
+//SUCCESS-Успех
 export const POSTS_REQUEST_SUCCESS='POSTS_REQUEST_SUCCESS'
 export type PostsRequestSuccessActon={
     type: typeof POSTS_REQUEST_SUCCESS;
@@ -22,7 +22,7 @@ export  const postsRequestSuccess: ActionCreator<PostsRequestSuccessActon>=(post
     type:POSTS_REQUEST_SUCCESS,
     postsData
 })
-//ERROR
+//ERROR-Ошибка
 export const POSTS_REQUEST_ERROR='POSTS_REQUEST_ERROR'
 export type PostsRequestErrorActon={
     type: typeof POSTS_REQUEST_ERROR;
@@ -37,7 +37,8 @@ export  const postsRequestError: ActionCreator<PostsRequestErrorActon>=(error:st
 //ф-я кот возвращает фанк
 export const postsRequestAsync=(): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
 // const [posts, setPosts] = useState({});
-  dispatch(postsRequest());
+
+dispatch(postsRequest());
 
      Axios
         .get("/api/posts")
