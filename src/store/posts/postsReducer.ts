@@ -23,9 +23,20 @@ export const postsReducer: Reducer<PostsState, PostsActions>=(state, action)=>{
                 loading:false//переключаем в false
             }
         case POSTS_REQUEST_SUCCESS:
+            // Фильтруем возможные дубли по id (на случай сдвига ленты Dev.to)
+    //   const existingIds = new Set(state.postsData.data.map((post) => post.id));
+    //   const uniqueNewPosts = action.postsData.data.filter(
+    //     (post) => !existingIds.has(post.id)
+    //   );
             return{
                 ...state,
-                postsData: action.postsData,
+                postsData:  {
+                    ...state.postsData,
+                    data:
+                        action.page === 1
+                        ? action.postsData.data
+                        : [...state.postsData.data, ...action.postsData.data],
+                 },
                 loading:false//переключаем в false
             }
         default:

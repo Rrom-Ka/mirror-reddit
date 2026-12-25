@@ -16,11 +16,13 @@ export  const postsRequest: ActionCreator<PostsRequestActon>=()=>({
 export const POSTS_REQUEST_SUCCESS='POSTS_REQUEST_SUCCESS'
 export type PostsRequestSuccessActon={
     type: typeof POSTS_REQUEST_SUCCESS;
-   postsData:IPostsContextData
+    postsData:IPostsContextData;
+    page:number;
 }
-export  const postsRequestSuccess: ActionCreator<PostsRequestSuccessActon>=(postsData:IPostsContextData)=>({
+export  const postsRequestSuccess: ActionCreator<PostsRequestSuccessActon>=(postsData:IPostsContextData, page:number)=>({
     type:POSTS_REQUEST_SUCCESS,
-    postsData
+    postsData,
+    page
 })
 //ERROR-Ошибка
 export const POSTS_REQUEST_ERROR='POSTS_REQUEST_ERROR'
@@ -35,13 +37,17 @@ export  const postsRequestError: ActionCreator<PostsRequestErrorActon>=(error:st
 //акшин креатор создает фанк
 //типизация из документрации (можно в отдельный тип) ThunkAction<void, RootState, unknown, Action<string>>
 //ф-я кот возвращает фанк
-export const postsRequestAsync=(): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
-// const [posts, setPosts] = useState({});
-
-dispatch(postsRequest());
+export const postsRequestAsync=(page:number): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
+    // const [posts, setPosts] = useState({});
+    console.log('postsRequestAsync page :',page )
+    dispatch(postsRequest());
 
      Axios
-        .get("/api/posts")
+        .get("/api/posts", {
+            params:{
+                page:page
+            }
+        })
         .then((resp) => {
         const children = resp.data?.data?.children || [];
         // Превращаем массив Reddit ({ data: { ... } }) в плоский массив IPostContextData[]
@@ -50,7 +56,7 @@ dispatch(postsRequest());
           // Достаем icon_img из вложенного sr_detail на верхний уровень, как в вашем интерфейсе IPostContextData
           icon_img: item.data?.sr_detail?.icon_img || "",
         }));
-        dispatch(postsRequestSuccess({data: formattedPosts}))
+        dispatch(postsRequestSuccess({data: formattedPosts},page))
         // setPosts({ data: formattedPosts });
       })
       .catch((error)=>{

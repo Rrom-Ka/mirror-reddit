@@ -28,9 +28,15 @@ app.use("/static", express.static("./dist/client"));
 app.get("/api/posts", async (req, res) => {
   try {
     // Загружаем реальные свежие статьи с Dev.to (работает без ключей и блокировок)
-    const { data } = await axios.get(
-      "https://dev.to/api/articles?per_page=15?",
-    );
+    const { data } = await axios.get("https://dev.to/api/articles", {
+      params: {
+        page: req.query.page,
+        per_page: 10,
+      },
+    });
+    // const { data } = await axios.get(
+    //   "https://dev.to/api/articles?per_page=15?",
+    // );
 
     // Превращаем массив статей в точную структуру Reddit API, которую ждет ваш фронтенд
     const formattedForReddit = {
@@ -56,7 +62,6 @@ app.get("/api/posts", async (req, res) => {
         })),
       },
     };
-
     res.json(formattedForReddit);
   } catch (err) {
     res.status(500).json({ error: "Ошибка загрузки статей" });
