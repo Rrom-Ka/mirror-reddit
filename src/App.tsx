@@ -1,16 +1,24 @@
-import "./main.global.css";
-import React from "react";
-import { hot } from "react-hot-loader/root";
+import "./main.global.css"; // глобальные стили для всего приложения
+import React from "react"; // основа React (необходим для работы JSX в React 16)
+import { hot } from "react-hot-loader/root"; // обновление компонентов без перезагрузки страницы и потери стейта при разработке
+
+//  локальные UI-компоненты интерфейса
 import { Header } from "./shared/Header";
 import { Layout } from "./shared/Layout/Layout";
 import { Content } from "./shared/Content";
 import { CardLists } from "./shared/CardLists";
-import { applyMiddleware, createStore } from "redux";
-import { Provider } from "react-redux";
-import { composeWithDevTools } from "redux-devtools-extension";
-import { rootReducer } from "./store/reducer";
-import thunk from "redux-thunk";
 
+import { applyMiddleware, createStore } from "redux"; // создание глобального хранилища (store) и подключение к нему прослоек (middleware)
+import { Provider } from "react-redux"; // компонент-обёртка, передающий store во все вложенные компоненты React
+import { composeWithDevTools } from "redux-devtools-extension"; // связка store с расширением Redux DevTools в браузере для отладки
+import { rootReducer } from "./store/reducer"; // корневой редюсер, описывающий, как меняется состояние
+import thunk from "redux-thunk"; // middleware для поддержки асинхронных экшенов (запросов на сервер внутри Redux)
+import {
+  BrowserRouter, // корневая обёртка для клиентской навигации через History API браузера
+  Link, // аналог тега <a> для перехода между страницами без перезагрузки браузера
+  Switch, // контейнер, который рендерит только первый подходящий под текущий URL <Route>
+  Route, // связывает конкретный URL-путь (path) с компонентом, который нужно отобразить
+} from "react-router-dom";
 //REDUX
 //MIDLEWAR
 
@@ -26,12 +34,14 @@ const store = createStore(
 function AppCoponent() {
   return (
     <Provider store={store}>
-      <Layout>
-        <Header />
-        <Content>
-          <CardLists />
-        </Content>
-      </Layout>
+      <BrowserRouter>
+        <Layout>
+          <Header />
+          <Content>
+            <CardLists />
+          </Content>
+        </Layout>
+      </BrowserRouter>
     </Provider>
   );
 }
