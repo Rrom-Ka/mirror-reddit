@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import styles from "./CardLists.css";
 import { Card } from "./Card/Card";
 import { usePostsData } from "../../utils/hooks/usePostsData";
@@ -10,7 +10,8 @@ import { useSelector } from "react-redux";
 export function CardLists() {
   const token = useSelector<RootState, Token>((state) => state.token); //получаем токен из редакс
   const bottomOfList = useRef<HTMLDivElement>(null); //реф метки
-  const { posts, loading, errorLoading } = usePostsData(token, bottomOfList); //получаем данные для постов и состояния для лоадера и еррор(с ошибкой)
+  const { posts, loading, errorLoading, nextRound, handleNextRound } =
+    usePostsData(token, bottomOfList); //получаем данные для постов и состояния для лоадера и еррор(с ошибкой)
 
   return (
     <ul className={styles.cardLists}>
@@ -35,6 +36,16 @@ export function CardLists() {
         <Text size={20} color={Ecolors.gray99}>
           Loader...
         </Text>
+      )}
+
+      {/* {nextRound && ( */}
+      {nextRound && !loading && (
+        //когда загрузка
+        <button className={styles.button} onClick={handleNextRound}>
+          <Text size={20} color={Ecolors.gray99}>
+            КНОПКА
+          </Text>
+        </button>
       )}
 
       {errorLoading && (

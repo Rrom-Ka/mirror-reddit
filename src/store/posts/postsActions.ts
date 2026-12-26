@@ -38,10 +38,7 @@ export  const postsRequestError: ActionCreator<PostsRequestErrorActon>=(error:st
 //типизация из документрации (можно в отдельный тип) ThunkAction<void, RootState, unknown, Action<string>>
 //ф-я кот возвращает фанк
 export const postsRequestAsync=(page:number): ThunkAction<void, RootState, unknown, Action<string>>=>(dispatch, getState)=>{
-    // const [posts, setPosts] = useState({});
-    console.log('postsRequestAsync page :',page )
     dispatch(postsRequest());
-
      Axios
         .get("/api/posts", {
             params:{
@@ -60,7 +57,6 @@ export const postsRequestAsync=(page:number): ThunkAction<void, RootState, unkno
         // setPosts({ data: formattedPosts });
       })
       .catch((error)=>{
-        console.log('ERR posts action',error)
         dispatch(postsRequestError(String(error)))
       })
 }
