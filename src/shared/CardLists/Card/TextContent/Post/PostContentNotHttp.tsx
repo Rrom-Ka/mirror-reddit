@@ -10,10 +10,6 @@ import { IPostContextData, RootState } from "../../../../../store/reducer";
 import { useHistory, useParams } from "react-router";
 import { useSelector } from "react-redux";
 
-interface IPostProps {
-  onClose?: () => void;
-}
-
 export function PostContentNotHttp() {
   //запрос контента статьи и состояния его зугрузки
   let { id } = useParams<{ id: string }>();
@@ -26,10 +22,8 @@ export function PostContentNotHttp() {
 
   // Закрытие при клике вне модалки
   const ref = useRef<HTMLDivElement>(null);
-
   const history = useHistory();
 
-  // useModalClose(ref, postData.onClose);
   useModalClose(ref, () => history.push("/"));
   //проверка наличия соттвествующего текга для загузки модального окна
   const node = document.getElementById("modal_root");
