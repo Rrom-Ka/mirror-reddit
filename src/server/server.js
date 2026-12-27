@@ -68,11 +68,6 @@ app.get("/api/posts", async (req, res) => {
   }
 });
 
-//устаналиваием листененр на сервер get
-app.get("/", (req, res) => {
-  // res.send(indexTemlate(ReactDOM.renderToString(App())));
-  res.send(indexTemlate(ReactDOM.renderToString(<App />)));
-});
 //путь, возврата приложения после аутенфикации
 app.get("/auth", (req, res) => {
   //отпарвляем запрос на получени токена исп axios
@@ -97,7 +92,11 @@ app.get("/auth", (req, res) => {
     })
     .catch(console.log);
 });
-
+//устаналиваием листененр на сервер get
+app.get("*", (req, res) => {
+  // res.send(indexTemlate(ReactDOM.renderToString(App())));
+  res.send(indexTemlate(ReactDOM.renderToString(<App />)));
+});
 app.listen(3000, () => {
   console.log("Server started on http://localhost:3000");
 });

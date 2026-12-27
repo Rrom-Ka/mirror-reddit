@@ -1,5 +1,5 @@
 import "./main.global.css"; // глобальные стили для всего приложения
-import React from "react"; // основа React (необходим для работы JSX в React 16)
+import React, { useEffect, useState } from "react"; // основа React (необходим для работы JSX в React 16)
 import { hot } from "react-hot-loader/root"; // обновление компонентов без перезагрузки страницы и потери стейта при разработке
 
 //  локальные UI-компоненты интерфейса
@@ -19,6 +19,7 @@ import {
   Switch, // контейнер, который рендерит только первый подходящий под текущий URL <Route>
   Route, // связывает конкретный URL-путь (path) с компонентом, который нужно отобразить
 } from "react-router-dom";
+import { PostContentNotHttp } from "./shared/CardLists/Card/TextContent/Post";
 //REDUX
 //MIDLEWAR
 
@@ -32,16 +33,30 @@ const store = createStore(
 
 //\REDUX
 function AppCoponent() {
+  //решение проблемы Browser history needs a DOM
+  // Флаг, определяющий, что компонент уже смонтирован в браузере (DOM доступен)
+  const [mounted, setMounted] = useState(false);
+  // useEffect выполняется только на клиенте (в браузере), игнорируется при рендере на сервере (SSR)
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <Provider store={store}>
-      <BrowserRouter>
-        <Layout>
-          <Header />
-          <Content>
-            <CardLists />
-          </Content>
-        </Layout>
-      </BrowserRouter>
+      {/* Рендерим BrowserRouter только когда mounted === true, чтобы избежать ошибки "Browser history needs a DOM" на сервере */}
+      {mounted && (
+        <BrowserRouter>
+          <Layout>
+            <Header />
+            <Content>
+              <CardLists />
+              <Route path="/posts/:id">
+                <PostContentNotHttp />
+              </Route>
+            </Content>
+          </Layout>
+        </BrowserRouter>
+      )}
     </Provider>
   );
 }

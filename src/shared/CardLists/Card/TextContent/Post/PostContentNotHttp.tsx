@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useContext, useRef, useState } from "react";
 import styles from "./Post.css";
 import ReactDOM from "react-dom";
 import axios from "axios";
@@ -7,21 +7,34 @@ import { Controls } from "../../Controls";
 import { TextContent } from "../TextContent";
 import { useContentPostModal } from "../../../../../utils/hooks/useContentPostModal";
 import { useModalClose } from "../../../../../utils/hooks/useModalClose";
-import { IPostContextData } from "../../../../../store/reducer";
+import { IPostContextData, RootState } from "../../../../../store/reducer";
+import { useHistory, useParams } from "react-router";
+import { postContextList } from "../../../../../context/postContextList";
+import { useSelector } from "react-redux";
 
-interface IPostProps extends IPostContextData {
+// interface IPostProps extends IPostContextData {
+//   onClose?: () => void;
+// }
+interface IPostProps {
   onClose?: () => void;
 }
 
-export function PostContentNotHttp(postData: IPostProps) {
+export function PostContentNotHttp(onClose?: IPostProps) {
   //запрос контента статьи и состояния его зугрузки
-  const { post, loading } = useContentPostModal(postData.id);
-
-  // console.log("postData--PostthisContentHttp :", postData);
+  let { id } = useParams<{ id: string }>();
+  const { post, loading } = useContentPostModal(id);
+  // 2. Ищем этот пост в общем списке постов в Redux по совпадению id
+  const postData = useSelector<RootState, IPostContextData | undefined>(
+    (state) => state.postsData.postsData.data.find((item) => item.id === id),
+  );
 
   // Закрытие при клике вне модалки
   const ref = useRef<HTMLDivElement>(null);
-  useModalClose(ref, postData.onClose);
+
+  const history = useHistory();
+
+  // useModalClose(ref, postData.onClose);
+  useModalClose(ref, () => history.push("/"));
   //проверка наличия соттвествующего текга для загузки модального окна
   const node = document.getElementById("modal_root");
   if (!node) return null;
@@ -34,7 +47,7 @@ export function PostContentNotHttp(postData: IPostProps) {
       </div>
 
       <div className={styles.wrapImg}>
-        <img src={postData.thumbnail} alt="" className={styles.img} />
+        <img src={postData?.thumbnail} alt="" className={styles.img} />
       </div>
 
       <div className={styles.content}>

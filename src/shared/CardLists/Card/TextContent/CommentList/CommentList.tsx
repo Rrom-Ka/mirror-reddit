@@ -12,7 +12,7 @@ export interface CommentListProps {
 
 export function CommentList({ comentList }: CommentListProps) {
   const postData = useContext(postContextList);
-  console.log(postData, "comentList");
+  // console.log(postData, "comentList");
   const userData = useSelector<RootState, RootState["userData"]>(
     (state) => state.userData,
   );

@@ -1,31 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import styles from "./Title.css";
-import { PostContentNotHttp } from "../Post";
 import { ITextContentProps } from "../TextContent";
-import { preventAll } from "../../../../../utils/react/5_1_25m_preventAll";
+import { Link } from "react-router-dom";
 
 export function Title(textContentData: ITextContentProps) {
-  const [isModalOpened, setIsModalOpened] = useState(false);
-  function handleModalControl() {
-    setIsModalOpened(true);
-  }
+  textContentData.id;
   return (
     <>
       {textContentData.modal ? (
         <h2 className={styles.title}>
-          <a
-            href="#posr-url"
-            className={styles.postLink}
-            onClick={preventAll(handleModalControl)}
-          >
+          <Link to={`/posts/${textContentData.id}`} className={styles.postLink}>
             {textContentData.title}
-          </a>
-          {isModalOpened && (
-            <PostContentNotHttp
-              {...textContentData}
-              onClose={() => setIsModalOpened(false)}
-            />
-          )}
+          </Link>
         </h2>
       ) : (
         <h2 className={styles.title}>{textContentData.title}</h2>

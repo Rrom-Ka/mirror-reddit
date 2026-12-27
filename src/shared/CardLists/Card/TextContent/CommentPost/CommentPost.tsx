@@ -7,7 +7,7 @@ import { CommentFormContainer } from "../CommentFormContainer";
 export function CommentPost() {
   let comentList: string =
     "Сторонники тоталитаризма в науке будут объективно рассмотрены соответствующими инстанциями. Лишь реплицированные с зарубежных источников, современные исследования будут описаны максимально подробно. ";
-  console.log(comentList);
+  // console.log(comentList);
 
   return (
     <>

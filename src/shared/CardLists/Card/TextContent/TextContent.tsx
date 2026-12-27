@@ -17,7 +17,9 @@ export interface ITextContentProps extends IPostContextData {
 }
 
 export function TextContent(textContentData: ITextContentProps) {
-  if (textContentData.modal === false) console.log(textContentData.url);
+  if (textContentData.modal === false) {
+    console.log("TextContent >> modal", textContentData);
+  }
   //собственная ф-я для времени выхода статьи
   // const myTimeAgo = timeAgo(textContentData.created_utc);
 

@@ -16,6 +16,7 @@ export interface ITextContentProps extends IPostContextData {
 }
 
 export function MetaData(textContentData: ITextContentProps) {
+  // console.log("MetaData>>", textContentData);
   return (
     <div
       className={`${styles.metaData} ${textContentData.revers === true && styles.metaDataRevers}`}
