@@ -22,8 +22,8 @@ export function Title(textContentData: ITextContentProps) {
           </a>
           {isModalOpened && (
             <PostContentNotHttp
-              {...textContentData}
-              onClose={() => setIsModalOpened(false)}
+            // {...textContentData}
+            // onClose={() => setIsModalOpened(false)}
             />
           )}
         </h2>

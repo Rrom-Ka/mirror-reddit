@@ -1,7 +1,6 @@
-import React, { useContext, useRef, useState } from "react";
+import React, { useRef } from "react";
 import styles from "./Post.css";
 import ReactDOM from "react-dom";
-import axios from "axios";
 import { CommentPost } from "../CommentPost";
 import { Controls } from "../../Controls";
 import { TextContent } from "../TextContent";
@@ -9,21 +8,18 @@ import { useContentPostModal } from "../../../../../utils/hooks/useContentPostMo
 import { useModalClose } from "../../../../../utils/hooks/useModalClose";
 import { IPostContextData, RootState } from "../../../../../store/reducer";
 import { useHistory, useParams } from "react-router";
-import { postContextList } from "../../../../../context/postContextList";
 import { useSelector } from "react-redux";
 
-// interface IPostProps extends IPostContextData {
-//   onClose?: () => void;
-// }
 interface IPostProps {
   onClose?: () => void;
 }
 
-export function PostContentNotHttp(onClose?: IPostProps) {
+export function PostContentNotHttp() {
   //запрос контента статьи и состояния его зугрузки
   let { id } = useParams<{ id: string }>();
+  //получаем страницу  и ссотояние лоадера
   const { post, loading } = useContentPostModal(id);
-  // 2. Ищем этот пост в общем списке постов в Redux по совпадению id
+  // 2. Ищем этот пост (для заголовка в модалке) в общем списке постов в Redux по совпадению id
   const postData = useSelector<RootState, IPostContextData | undefined>(
     (state) => state.postsData.postsData.data.find((item) => item.id === id),
   );
