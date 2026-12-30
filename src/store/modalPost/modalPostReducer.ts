@@ -15,9 +15,11 @@ export const modalPostReducer: Reducer<modalPostState, modalPostActions>=(state,
     switch(action.type){
         case MODAL_POST_REQUEST:
             return {
-                ...state,
-                loading:true//переключаем в тру
-            };
+        ...state,
+        loading: true,
+        error: "", // сбрасываем прошлую ошибку при старте нового запроса
+        data: { body_html: "" }, // очищаем старый текст, чтобы не мелькал при загрузке и не оставался при 404
+      };
         case MODAL_POST_REQUEST_ERROR:
             return{
                 ...state,

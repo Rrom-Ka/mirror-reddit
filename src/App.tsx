@@ -17,7 +17,8 @@ import {
   BrowserRouter, // корневая обёртка для клиентской навигации через History API браузера
   Link, // аналог тега <a> для перехода между страницами без перезагрузки браузера
   Switch, // контейнер, который рендерит только первый подходящий под текущий URL <Route>
-  Route, // связывает конкретный URL-путь (path) с компонентом, который нужно отобразить
+  Route,
+  Redirect, // связывает конкретный URL-путь (path) с компонентом, который нужно отобразить
 } from "react-router-dom";
 import { PostContentNotHttp } from "./shared/CardLists/Card/TextContent/Post";
 //REDUX
@@ -49,10 +50,28 @@ function AppCoponent() {
           <Layout>
             <Header />
             <Content>
-              <CardLists />
-              <Route path="/posts/:id">
-                <PostContentNotHttp />
-              </Route>
+              <Switch>
+                {/* 1. Редирект с главной "/" (обязательно exact, иначе перехватит все пути) */}
+                <Route exact path="/">
+                  <Redirect to="/posts" />
+                </Route>
+                {/* 2. Редирект после авторизации "/auth" */}
+                <Route path="/auth">
+                  <Redirect to="/posts" />
+                </Route>
+                <Route path="/posts">
+                  <CardLists />
+                  <Route path="/posts/:id">
+                    <PostContentNotHttp />
+                  </Route>
+                </Route>
+                {/* 4. Страница 404 для всех остальных несуществующих адресов */}
+                <Route path="*">
+                  <div style={{ textAlign: "center", padding: "40px" }}>
+                    404 — страница не найдена
+                  </div>
+                </Route>
+              </Switch>
             </Content>
           </Layout>
         </BrowserRouter>
